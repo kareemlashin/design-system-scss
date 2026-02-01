@@ -1,0 +1,22 @@
+// dynamic-scss-foundations/tokens/semantic/_background.scss
+@use '../primitives' as p;
+@use '../../tools/functions' as f;
+
+$semantic-background-tokens: (
+  'surface': (
+    'base': f.get(p.$color-palette, 'gray', '100'),
+    'raised': f.get(p.$color-palette, 'gray', '200'),
+    'inset': f.get(p.$color-palette, 'gray', '300')
+  ),
+  'interactive': (
+    'default': f.get(p.$color-palette, 'brand', 'primary'),
+    'hover': f.get(p.$color-palette, 'brand', 'secondary'),
+    'disabled': f.get(p.$color-palette, 'gray', '400')
+  ),
+  'feedback': (
+    'success': f.get(p.$color-palette, 'feedback', 'success'),
+    'warning': f.get(p.$color-palette, 'feedback', 'warning'),
+    'error': f.get(p.$color-palette, 'feedback', 'error'),
+    'info': f.get(p.$color-palette, 'feedback', 'info')
+  )
+);

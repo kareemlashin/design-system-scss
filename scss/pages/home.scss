@@ -1,0 +1,149 @@
+// ============================================================================
+// PAGES - HOME PAGE STYLES
+// ============================================================================
+
+// Home page specific styles
+.home-page {
+  // Hero section
+  .hero-section {
+    padding: spacing(12) spacing(4);
+    text-align: center;
+    background: linear-gradient(135deg, var(--brand-primary-subtle) 0%, var(--surface-default) 100%);
+    
+    .hero-title {
+      font-size: var(--font-size-4xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: spacing(4);
+      color: var(--text-default);
+      
+      @include respond-to(md) {
+        font-size: var(--font-size-5xl);
+      }
+    }
+    
+    .hero-subtitle {
+      font-size: var(--font-size-xl);
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto spacing(6);
+    }
+    
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: spacing(4);
+      flex-wrap: wrap;
+    }
+  }
+  
+  // Features section
+  .features-section {
+    padding: spacing(12) spacing(4);
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: spacing(8);
+      margin-top: spacing(8);
+    }
+    
+    .feature-card {
+      text-align: center;
+      padding: spacing(6);
+      
+      .feature-icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto spacing(4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--brand-primary-subtle);
+        border-radius: var(--border-radius-full);
+        color: var(--brand-primary);
+      }
+      
+      .feature-title {
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-semibold);
+        margin-bottom: spacing(2);
+        color: var(--text-default);
+      }
+      
+      .feature-description {
+        color: var(--text-secondary);
+      }
+    }
+  }
+  
+  // CTA section
+  .cta-section {
+    padding: spacing(12) spacing(4);
+    text-align: center;
+    background-color: var(--surface-subtle);
+    
+    .cta-title {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: spacing(4);
+      color: var(--text-default);
+    }
+    
+    .cta-description {
+      font-size: var(--font-size-lg);
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto spacing(6);
+    }
+    
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: spacing(4);
+      flex-wrap: wrap;
+    }
+  }
+}
+
+// Responsive adjustments for home page
+@include respond-to(md) {
+  .home-page {
+    .hero-section {
+      padding: spacing(16) spacing(4);
+    }
+    
+    .features-section {
+      padding: spacing(16) spacing(4);
+    }
+    
+    .cta-section {
+      padding: spacing(16) spacing(4);
+    }
+  }
+}
+
+// Animation for hero elements
+.hero-title {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-subtitle {
+  animation: fadeInUp 0.8s ease-out 0.2s forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-actions {
+  animation: fadeInUp 0.8s ease-out 0.4s forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

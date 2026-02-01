@@ -1,0 +1,195 @@
+// ============================================================================
+// FRAMEWORKS - REACT INTEGRATION
+// React-specific styles and utilities
+// ============================================================================
+
+@use '../core/mixins' as *;
+@use '../core/functions' as *;
+
+// React component wrapper styles
+.react-component-wrapper {
+  // Ensure proper theme inheritance
+  all: unset;
+}
+
+// React-specific component styles
+.react-button {
+  @extend .btn;
+  
+  // Additional React-specific styles
+  &[disabled],
+  &.disabled {
+    pointer-events: none;
+    opacity: var(--opacity-50);
+  }
+}
+
+.react-card {
+  @extend .card;
+  
+  // Additional React-specific styles
+  display: block;
+}
+
+.react-input {
+  @extend .form-control;
+  
+  // Additional React-specific styles
+  &[disabled] {
+    cursor: not-allowed;
+  }
+}
+
+// Emotion/styled-components compatible styles
+.react-styled-component {
+  // Base styles that can be extended
+  font-family: var(--font-family-sans);
+  color: var(--text-default);
+  background-color: var(--surface-default);
+}
+
+// CSS Modules compatible classes
+.react-module-button {
+  @extend .btn;
+  
+  composes: btn;
+}
+
+.react-module-card {
+  @extend .card;
+  
+  composes: card;
+}
+
+// React-specific utility classes
+.react-visually-hidden {
+  @include visually-hidden;
+}
+
+// React Portal compatible overlay styles
+.react-portal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-index-overlay);
+  background-color: var(--modal-backdrop-bg);
+}
+
+.react-portal-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-index-modal);
+  background-color: var(--modal-bg);
+  border-radius: var(--modal-border-radius);
+  box-shadow: var(--modal-shadow);
+  border: var(--border-width, 1px) solid var(--modal-border-color);
+}
+
+// React-specific responsive utilities
+@each $breakpoint, $value in $breakpoints {
+  @if $breakpoint != 'xs' {
+    @media (min-width: $value) {
+      .react-\#{$breakpoint}\:hidden {
+        display: none !important;
+      }
+      
+      .react-\#{$breakpoint}\:block {
+        display: block !important;
+      }
+      
+      .react-\#{$breakpoint}\:flex {
+        display: flex !important;
+      }
+      
+      .react-\#{$breakpoint}\:grid {
+        display: grid !important;
+      }
+    }
+  }
+}
+
+// React-specific animation utilities
+.react-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.react-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// React component state styles
+.react-loading {
+  position: relative;
+  pointer-events: none;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--brand-primary-subtle);
+    border-top-color: var(--brand-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+
+.react-error {
+  border-color: var(--text-danger) !important;
+  box-shadow: 0 0 0 0.2rem var(--state-danger-bg) !important;
+}
+
+.react-success {
+  border-color: var(--text-success) !important;
+  box-shadow: 0 0 0 0.2rem var(--state-success-bg) !important;
+}
+
+// React-specific focus management
+.react-focus-lock {
+  outline: 2px solid var(--focus-default);
+  outline-offset: 2px;
+}
+
+// CSS-in-JS friendly variables
+.react-vars {
+  // Define CSS custom properties that can be used in JS
+  --react-color-primary: var(--brand-primary);
+  --react-color-secondary: var(--brand-secondary);
+  --react-color-success: var(--text-success);
+  --react-color-warning: var(--text-warning);
+  --react-color-danger: var(--text-danger);
+  --react-color-info: var(--text-default);
+  --react-color-text: var(--text-default);
+  --react-color-background: var(--surface-default);
+  --react-color-border: var(--border-default);
+  --react-spacing-unit: var(--spacing-unit);
+  --react-radius: var(--border-radius-md);
+  --react-transition: var(--transition-normal);
+}

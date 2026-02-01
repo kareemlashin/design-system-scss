@@ -1,0 +1,243 @@
+// ============================================================================
+// UTILITIES - UTILITY CLASSES
+// ============================================================================
+
+// Color utility classes based on tokens
+@each $color, $value in map-get($tokens, 'colors') {
+  .text-\#{$color} {
+    color: #{$value} !important;
+  }
+  
+  .bg-\#{$color} {
+    background-color: #{$value} !important;
+  }
+  
+  .border-\#{$color} {
+    border-color: #{$value} !important;
+  }
+}
+
+// Spacing utility classes
+@each $size, $value in map-get($tokens, 'spacing') {
+  .m-\#{$size} { margin: #{$value} !important; }
+  .mt-\#{$size} { margin-top: #{$value} !important; }
+  .mr-\#{$size} { margin-right: #{$value} !important; }
+  .mb-\#{$size} { margin-bottom: #{$value} !important; }
+  .ml-\#{$size} { margin-left: #{$value} !important; }
+  .mx-\#{$size} { margin-left: #{$value} !important; margin-right: #{$value} !important; }
+  .my-\#{$size} { margin-top: #{$value} !important; margin-bottom: #{$value} !important; }
+  
+  .p-\#{$size} { padding: #{$value} !important; }
+  .pt-\#{$size} { padding-top: #{$value} !important; }
+  .pr-\#{$size} { padding-right: #{$value} !important; }
+  .pb-\#{$size} { padding-bottom: #{$value} !important; }
+  .pl-\#{$size} { padding-left: #{$value} !important; }
+  .px-\#{$size} { padding-left: #{$value} !important; padding-right: #{$value} !important; }
+  .py-\#{$size} { padding-top: #{$value} !important; padding-bottom: #{$value} !important; }
+}
+
+// Width utility classes
+.width-utils {
+  .w-px { width: 1px !important; }
+  .w-0 { width: 0 !important; }
+  .w-full { width: 100% !important; }
+  .w-screen { width: 100vw !important; }
+  .w-min { width: min-content !important; }
+  .w-max { width: max-content !important; }
+  
+  @for $i from 1 through 20 {
+    .w-\#{$i * 5}\% { width: #{$i * 5}% !important; }
+  }
+}
+
+// Height utility classes
+.height-utils {
+  .h-px { height: 1px !important; }
+  .h-0 { height: 0 !important; }
+  .h-full { height: 100% !important; }
+  .h-screen { height: 100vh !important; }
+  .h-min { height: min-content !important; }
+  .h-max { height: max-content !important; }
+  
+  @for $i from 1 through 20 {
+    .h-\#{$i * 5}\% { height: #{$i * 5}% !important; }
+  }
+}
+
+// Typography utility classes
+@each $size, $value in map-get($tokens, 'typography') {
+  .text-\#{$size} { font-size: #{$value} !important; }
+}
+
+@each $weight, $value in map-get($tokens, 'font-weights') {
+  .font-\#{$weight} { font-weight: #{$value} !important; }
+}
+
+// Border radius utility classes
+@each $size, $value in map-get($tokens, 'border-radius') {
+  .rounded-\#{$size} { border-radius: #{$value} !important; }
+}
+
+// Shadow utility classes
+@each $level, $value in map-get($tokens, 'shadows') {
+  .shadow-\#{$level} { box-shadow: #{$value} !important; }
+}
+
+// Flex utility classes
+.flex-utils {
+  .flex-initial { flex: 0 1 auto; }
+  .flex-1 { flex: 1 1 0%; }
+  .flex-auto { flex: 1 1 auto; }
+  .flex-none { flex: none; }
+  
+  .flex-shrink-0 { flex-shrink: 0; }
+  .flex-shrink { flex-shrink: 1; }
+  .flex-grow-0 { flex-grow: 0; }
+  .flex-grow { flex-grow: 1; }
+}
+
+// Grid utility classes
+.grid-utils {
+  .grid-flow-row { grid-auto-flow: row; }
+  .grid-flow-col { grid-auto-flow: column; }
+  .grid-flow-dense { grid-auto-flow: dense; }
+  .grid-flow-row-dense { grid-auto-flow: row dense; }
+  .grid-flow-col-dense { grid-auto-flow: column dense; }
+  
+  .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .grid-cols-9 { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .grid-cols-11 { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+  .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .grid-cols-none { grid-template-columns: none; }
+}
+
+// Gap utility classes
+@each $size, $value in map-get($tokens, 'spacing') {
+  .gap-\#{$size} { gap: #{$value} !important; }
+  .gap-x-\#{$size} { column-gap: #{$value} !important; }
+  .gap-y-\#{$size} { row-gap: #{$value} !important; }
+}
+
+// Position utility classes
+.position-utils {
+  .static { position: static !important; }
+  .fixed { position: fixed !important; }
+  .absolute { position: absolute !important; }
+  .relative { position: relative !important; }
+  .sticky { position: sticky !important; }
+}
+
+// Z-index utility classes
+.z-index-utils {
+  @each $layer, $value in $z-index-scale {
+    .z-\#{$layer} { z-index: #{$value} !important; }
+  }
+}
+
+// Opacity utility classes
+.opacity-utils {
+  @each $level, $value in $opacity-scale {
+    .opacity-\#{$level} { opacity: #{$value} !important; }
+  }
+}
+
+// Display utility classes
+.display-utils {
+  .block { display: block !important; }
+  .inline-block { display: inline-block !important; }
+  .inline { display: inline !important; }
+  .flex { display: flex !important; }
+  .inline-flex { display: inline-flex !important; }
+  .table { display: table !important; }
+  .table-caption { display: table-caption !important; }
+  .table-cell { display: table-cell !important; }
+  .table-column { display: table-column !important; }
+  .table-column-group { display: table-column-group !important; }
+  .table-footer-group { display: table-footer-group !important; }
+  .table-header-group { display: table-header-group !important; }
+  .table-row-group { display: table-row-group !important; }
+  .table-row { display: table-row !important; }
+  .flow-root { display: flow-root !important; }
+  .grid { display: grid !important; }
+  .inline-grid { display: inline-grid !important; }
+  .contents { display: contents !important; }
+  .list-item { display: list-item !important; }
+  .hidden { display: none !important; }
+}
+
+// Visibility utility classes
+.visibility-utils {
+  .visible { visibility: visible !important; }
+  .invisible { visibility: hidden !important; }
+}
+
+// Overflow utility classes
+.overflow-utils {
+  .overflow-auto { overflow: auto !important; }
+  .overflow-hidden { overflow: hidden !important; }
+  .overflow-visible { overflow: visible !important; }
+  .overflow-scroll { overflow: scroll !important; }
+  .overflow-x-auto { overflow-x: auto !important; }
+  .overflow-y-auto { overflow-y: auto !important; }
+  .overflow-x-hidden { overflow-x: hidden !important; }
+  .overflow-y-hidden { overflow-y: hidden !important; }
+  .overflow-x-visible { overflow-x: visible !important; }
+  .overflow-y-visible { overflow-y: visible !important; }
+  .overflow-x-scroll { overflow-x: scroll !important; }
+  .overflow-y-scroll { overflow-y: scroll !important; }
+}
+
+// Responsive utility classes
+@each $breakpoint, $value in $breakpoints {
+  @if $breakpoint != 'xs' {
+    @media (min-width: $value) {
+      // Responsive display classes
+      .d-\#{$breakpoint}\:block { display: block !important; }
+      .d-\#{$breakpoint}\:inline { display: inline !important; }
+      .d-\#{$breakpoint}\:inline-block { display: inline-block !important; }
+      .d-\#{$breakpoint}\:flex { display: flex !important; }
+      .d-\#{$breakpoint}\:inline-flex { display: inline-flex !important; }
+      .d-\#{$breakpoint}\:grid { display: grid !important; }
+      .d-\#{$breakpoint}\:inline-grid { display: inline-grid !important; }
+      .d-\#{$breakpoint}\:table { display: table !important; }
+      .d-\#{$breakpoint}\:table-row { display: table-row !important; }
+      .d-\#{$breakpoint}\:table-cell { display: table-cell !important; }
+      .d-\#{$breakpoint}\:hidden { display: none !important; }
+      
+      // Responsive spacing classes
+      @each $size, $spacing-value in map-get($tokens, 'spacing') {
+        .m-\#{$breakpoint}\:#{$size} { margin: #{$spacing-value} !important; }
+        .mt-\#{$breakpoint}\:#{$size} { margin-top: #{$spacing-value} !important; }
+        .mr-\#{$breakpoint}\:#{$size} { margin-right: #{$spacing-value} !important; }
+        .mb-\#{$breakpoint}\:#{$size} { margin-bottom: #{$spacing-value} !important; }
+        .ml-\#{$breakpoint}\:#{$size} { margin-left: #{$spacing-value} !important; }
+        .mx-\#{$breakpoint}\:#{$size} { margin-left: #{$spacing-value} !important; margin-right: #{$spacing-value} !important; }
+        .my-\#{$breakpoint}\:#{$size} { margin-top: #{$spacing-value} !important; margin-bottom: #{$spacing-value} !important; }
+        
+        .p-\#{$breakpoint}\:#{$size} { padding: #{$spacing-value} !important; }
+        .pt-\#{$breakpoint}\:#{$size} { padding-top: #{$spacing-value} !important; }
+        .pr-\#{$breakpoint}\:#{$size} { padding-right: #{$spacing-value} !important; }
+        .pb-\#{$breakpoint}\:#{$size} { padding-bottom: #{$spacing-value} !important; }
+        .pl-\#{$breakpoint}\:#{$size} { padding-left: #{$spacing-value} !important; }
+        .px-\#{$breakpoint}\:#{$size} { padding-left: #{$spacing-value} !important; padding-right: #{$spacing-value} !important; }
+        .py-\#{$breakpoint}\:#{$size} { padding-top: #{$spacing-value} !important; padding-bottom: #{$spacing-value} !important; }
+      }
+    }
+  }
+}
+
+// Print utilities
+@media print {
+  .print\:block { display: block !important; }
+  .print\:hidden { display: none !important; }
+  .print\:flex { display: flex !important; }
+  .print\:grid { display: grid !important; }
+}

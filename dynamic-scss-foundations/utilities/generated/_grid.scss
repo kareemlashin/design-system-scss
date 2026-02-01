@@ -1,0 +1,54 @@
+// dynamic-scss-foundations/utilities/generated/_grid.scss
+@use '../../tools' as t;
+@use '../../tokens/primitives' as p;
+@use '../../tools/functions' as f;
+@use 'sass:map';
+
+// Grid display
+$display-grid: (
+  'grid': grid
+);
+@include t.generate-utilities($display-grid, 'display', 'd', true);
+
+// Grid template columns
+$grid-cols: ();
+@for $i from 1 through 12 {
+  $grid-cols: map.set($grid-cols, '#{$i}', repeat($i, minmax(0, 1fr)));
+}
+@include t.generate-utilities($grid-cols, 'grid-template-columns', 'grid-cols', true);
+
+// Grid template rows
+$grid-rows: ();
+@for $i from 1 through 6 {
+  $grid-rows: map.set($grid-rows, '#{$i}', repeat($i, minmax(0, 1fr)));
+}
+@include t.generate-utilities($grid-rows, 'grid-template-rows', 'grid-rows', true);
+
+// Gap (using spacing tokens)
+@include t.generate-utilities(p.$spacing, 'gap', 'gap', true);
+@include t.generate-utilities(p.$spacing, 'column-gap', 'col-gap', true);
+@include t.generate-utilities(p.$spacing, 'row-gap', 'row-gap', true);
+
+// Column Span
+$col-spans: ();
+@for $i from 1 through 12 {
+  $col-spans: map.set($col-spans, '#{$i}', span #{$i} / span #{$i});
+}
+@include t.generate-utilities($col-spans, 'grid-column', 'col-span', true);
+
+// Row Span
+$row-spans: ();
+@for $i from 1 through 6 {
+  $row-spans: map.set($row-spans, '#{$i}', span #{$i} / span #{$i});
+}
+@include t.generate-utilities($row-spans, 'grid-row', 'row-span', true);
+
+// Auto flow
+$grid-flow-utilities: (
+  'row': row,
+  'col': column,
+  'dense': dense,
+  'row-dense': row dense,
+  'col-dense': column dense
+);
+@include t.generate-utilities($grid-flow-utilities, 'grid-auto-flow', 'grid-flow', true);

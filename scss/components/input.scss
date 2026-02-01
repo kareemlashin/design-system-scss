@@ -1,0 +1,606 @@
+// ============================================================================
+// COMPONENTS - INPUT
+// ============================================================================
+
+// Base input styles
+.form-control {
+  // Use component tokens for consistent sizing
+  display: block;
+  width: 100%;
+  padding: token('components', 'input-padding-y-md') token('components', 'input-padding-x-md');
+  font-size: token('components', 'input-font-size-md');
+  font-weight: var(--font-weight-normal);
+  line-height: 1.5;
+  color: var(--text-default);
+  background-color: var(--surface-default);
+  background-clip: padding-box;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--border-radius-md);
+  transition: var(--transition-normal);
+  
+  // Focus state
+  &:focus {
+    color: var(--text-default);
+    background-color: var(--surface-default);
+    border-color: var(--brand-primary);
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem var(--brand-primary-subtle);
+  }
+  
+  // Disabled state
+  &:disabled,
+  &[readonly] {
+    background-color: var(--bg-subtle);
+    opacity: var(--opacity-50);
+    cursor: not-allowed;
+  }
+  
+  // Placeholder
+  &::placeholder {
+    color: var(--text-tertiary);
+    opacity: 1;
+  }
+  
+  // Invalid state
+  &.is-invalid {
+    border-color: var(--text-danger);
+    
+    &:focus {
+      border-color: var(--text-danger);
+      box-shadow: 0 0 0 0.2rem var(--state-danger-bg);
+    }
+  }
+  
+  // Valid state
+  &.is-valid {
+    border-color: var(--text-success);
+    
+    &:focus {
+      border-color: var(--text-success);
+      box-shadow: 0 0 0 0.2rem var(--state-success-bg);
+    }
+  }
+}
+
+// Input sizes
+.form-control-sm {
+  padding: token('components', 'input-padding-y-sm') token('components', 'input-padding-x-sm');
+  font-size: token('components', 'input-font-size-sm');
+  border-radius: var(--border-radius-sm);
+}
+
+.form-control-lg {
+  padding: token('components', 'input-padding-y-lg') token('components', 'input-padding-x-lg');
+  font-size: token('components', 'input-font-size-lg');
+  border-radius: var(--border-radius-lg);
+}
+
+// Input groups
+.input-group {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  width: 100%;
+  
+  > .form-control,
+  > .form-select,
+  > .form-floating {
+    position: relative;
+    flex: 1 1 auto;
+    width: 1%;
+    min-width: 0;
+  }
+  
+  > .form-control:focus,
+  > .form-select:focus,
+  > .form-floating:focus-within {
+    z-index: 3;
+  }
+  
+  .input-group-text {
+    display: flex;
+    align-items: center;
+    padding: token('components', 'input-padding-y-md') token('components', 'input-padding-x-md');
+    font-size: token('components', 'input-font-size-md');
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+    color: var(--text-default);
+    text-align: center;
+    white-space: nowrap;
+    background-color: var(--bg-subtle);
+    border: var(--border-width) solid var(--border-default);
+    border-radius: var(--border-radius-md);
+  }
+  
+  .btn {
+    position: relative;
+    z-index: 2;
+    
+    &:focus {
+      z-index: 3;
+    }
+  }
+}
+
+// Input group sizes
+.input-group-sm > .form-control,
+.input-group-sm > .input-group-text,
+.input-group-sm > .btn {
+  padding: token('components', 'input-padding-y-sm') token('components', 'input-padding-x-sm');
+  font-size: token('components', 'input-font-size-sm');
+  border-radius: var(--border-radius-sm);
+}
+
+.input-group-lg > .form-control,
+.input-group-lg > .input-group-text,
+.input-group-lg > .btn {
+  padding: token('components', 'input-padding-y-lg') token('components', 'input-padding-x-lg');
+  font-size: token('components', 'input-font-size-lg');
+  border-radius: var(--border-radius-lg);
+}
+
+// Input group rounded
+.input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+  margin-left: calc(var(--border-width) * -1);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.input-group > :not(:last-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+// Textarea
+.form-control {
+  &.form-control-plaintext {
+    display: block;
+    width: 100%;
+    padding: token('components', 'input-padding-y-md') 0;
+    margin-bottom: 0;
+    line-height: 1.5;
+    color: var(--text-default);
+    background-color: transparent;
+    border: solid transparent;
+    border-width: var(--border-width) 0;
+    
+    &.form-control-sm,
+    &.form-control-lg {
+      padding-right: 0;
+      padding-left: 0;
+    }
+  }
+  
+  &.form-control-color {
+    width: 3rem;
+    height: auto;
+    padding: token('components', 'input-padding-y-md');
+    
+    &:not(:disabled):not([readonly]) {
+      cursor: pointer;
+    }
+    
+    &::-moz-color-swatch {
+      border: 0 !important;
+      border-radius: var(--border-radius-md);
+    }
+    
+    &::-webkit-color-swatch {
+      border-radius: var(--border-radius-md);
+    }
+  }
+}
+
+// Select
+.form-select {
+  display: block;
+  width: 100%;
+  padding: token('components', 'input-padding-y-md') calc(token('components', 'input-padding-x-md') + 2rem) token('components', 'input-padding-y-md') token('components', 'input-padding-x-md');
+  font-size: token('components', 'input-font-size-md');
+  font-weight: var(--font-weight-normal);
+  line-height: 1.5;
+  color: var(--text-default);
+  background-color: var(--surface-default);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23#{str-slice(#{var(--border-default)}, 2)}' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m1 4 7 7 7-7'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right token('components', 'input-padding-x-md') center;
+  background-size: 16px 12px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--border-radius-md);
+  appearance: none;
+  
+  &:focus {
+    border-color: var(--brand-primary);
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem var(--brand-primary-subtle);
+  }
+  
+  &[multiple],
+  &[size]:not([size="1"]) {
+    padding-right: token('components', 'input-padding-x-md');
+    background-image: none;
+  }
+  
+  &:disabled {
+    background-color: var(--bg-subtle);
+    opacity: var(--opacity-50);
+  }
+  
+  &:-moz-focusring {
+    color: transparent;
+    text-shadow: 0 0 0 var(--text-default);
+  }
+}
+
+// Select sizes
+.form-select-sm {
+  padding-top: token('components', 'input-padding-y-sm');
+  padding-bottom: token('components', 'input-padding-y-sm');
+  padding-left: token('components', 'input-padding-x-sm');
+  font-size: token('components', 'input-font-size-sm');
+  border-radius: var(--border-radius-sm);
+}
+
+.form-select-lg {
+  padding-top: token('components', 'input-padding-y-lg');
+  padding-bottom: token('components', 'input-padding-y-lg');
+  padding-left: token('components', 'input-padding-x-lg');
+  font-size: token('components', 'input-font-size-lg');
+  border-radius: var(--border-radius-lg);
+}
+
+// Checkboxes and radios
+.form-check {
+  display: block;
+  min-height: 1.5rem;
+  padding-left: 1.5em;
+  margin-bottom: 0.125rem;
+  
+  .form-check-input {
+    float: left;
+    margin-left: -1.5em;
+  }
+}
+
+.form-check-reverse {
+  padding-right: 1.5em;
+  padding-left: 0;
+  text-align: right;
+  
+  .form-check-input {
+    float: right;
+    margin-right: -1.5em;
+    margin-left: 0;
+  }
+}
+
+.form-check-input {
+  width: 1em;
+  height: 1em;
+  margin-top: 0.25em;
+  vertical-align: top;
+  background-color: var(--surface-default);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  border: var(--border-width) solid var(--border-default);
+  appearance: none;
+  print-color-adjust: exact;
+  
+  &[type="checkbox"] {
+    border-radius: 0.25em;
+  }
+  
+  &[type="radio"] {
+    border-radius: 50%;
+  }
+  
+  &:active {
+    filter: brightness(90%);
+  }
+  
+  &:focus {
+    border-color: var(--brand-primary);
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem var(--brand-primary-subtle);
+  }
+  
+  &:checked {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    
+    &[type="checkbox"] {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+    }
+    
+    &[type="radio"] {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e");
+    }
+  }
+  
+  &[type="checkbox"]:indeterminate {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
+  }
+  
+  &:disabled {
+    pointer-events: none;
+    filter: none;
+    opacity: var(--opacity-50);
+  }
+}
+
+.form-check-label {
+  color: var(--text-default);
+}
+
+// Range input
+.form-range {
+  width: 100%;
+  height: 1.5rem;
+  padding: 0;
+  background-color: transparent;
+  appearance: none;
+  
+  &:focus {
+    outline: 0;
+    
+    &::-webkit-slider-thumb {
+      box-shadow: 0 0 0 1px #fff, 0 0 0 0.2rem var(--brand-primary-subtle);
+    }
+    
+    &::-moz-range-thumb {
+      box-shadow: 0 0 0 1px #fff, 0 0 0 0.2rem var(--brand-primary-subtle);
+    }
+  }
+  
+  &::-moz-focus-outer {
+    border: 0;
+  }
+  
+  &::-webkit-slider-thumb {
+    width: 1rem;
+    height: 1rem;
+    margin-top: -0.25rem;
+    background-color: var(--brand-primary);
+    border: 0;
+    border-radius: 1rem;
+    transition: var(--transition-normal);
+    appearance: none;
+    
+    &:active {
+      transform: scale(1.25);
+    }
+  }
+  
+  &::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 0.5rem;
+    color: transparent;
+    cursor: pointer;
+    background-color: var(--bg-muted);
+    border-color: transparent;
+    border-radius: 1rem;
+  }
+  
+  &::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--brand-primary);
+    border: 0;
+    border-radius: 1rem;
+    transition: var(--transition-normal);
+    appearance: none;
+    
+    &:active {
+      transform: scale(1.25);
+    }
+  }
+  
+  &::-moz-range-track {
+    width: 100%;
+    height: 0.5rem;
+    color: transparent;
+    cursor: pointer;
+    background-color: var(--bg-muted);
+    border-color: transparent;
+    border-radius: 1rem;
+  }
+  
+  &:disabled {
+    pointer-events: none;
+    
+    &::-webkit-slider-thumb {
+      background-color: var(--text-tertiary);
+    }
+    
+    &::-moz-range-thumb {
+      background-color: var(--text-tertiary);
+    }
+  }
+}
+
+// Floating labels
+.form-floating {
+  position: relative;
+  
+  > .form-control,
+  > .form-select {
+    height: calc(3.5rem + calc(var(--border-width) * 2));
+    line-height: 1.25;
+  }
+  
+  > label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 1rem token('components', 'input-padding-x-md');
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    border: var(--border-width) solid transparent;
+    transform-origin: 0 0;
+    transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
+    color: var(--text-tertiary);
+  }
+  
+  > .form-control,
+  > .form-select {
+    &:focus,
+    &:not(:placeholder-shown) {
+      padding-top: 1.625rem;
+      padding-bottom: 0.625rem;
+      
+      ~ label {
+        opacity: 0.65;
+        transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+      }
+    }
+  }
+  
+  > .form-control:-webkit-autofill {
+    ~ label {
+      opacity: 0.65;
+      transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+    }
+  }
+  
+  > .form-select {
+    ~ label {
+      opacity: 0.65;
+      transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+    }
+  }
+}
+
+// Input validation states
+.valid-feedback {
+  display: none;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.875em;
+  color: var(--text-success);
+}
+
+.valid-tooltip {
+  position: absolute;
+  top: 100%;
+  z-index: 5;
+  display: none;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  margin-top: 0.1rem;
+  font-size: 0.875rem;
+  color: var(--text-inverse);
+  background-color: var(--state-success-bg);
+  border-radius: var(--border-radius-sm);
+}
+
+.is-valid ~ .valid-feedback,
+.is-valid ~ .valid-tooltip,
+.was-validated :valid ~ .valid-feedback,
+.was-validated :valid ~ .valid-tooltip {
+  display: block;
+}
+
+.form-control.is-valid,
+.was-validated .form-control:valid {
+  border-color: var(--text-success);
+  
+  &:focus {
+    border-color: var(--text-success);
+    box-shadow: 0 0 0 0.2rem var(--state-success-bg);
+  }
+}
+
+.was-validated textarea.form-control:valid,
+textarea.form-control.is-valid {
+  padding-right: calc(token('components', 'input-padding-x-md') + 1.5rem);
+  background-position: top calc(token('components', 'input-padding-y-md') + 0.25rem) right token('components', 'input-padding-x-md');
+}
+
+.form-select.is-valid,
+.was-validated .form-select:valid {
+  border-color: var(--text-success);
+  
+  &:focus {
+    border-color: var(--text-success);
+    box-shadow: 0 0 0 0.2rem var(--state-success-bg);
+  }
+}
+
+.invalid-feedback {
+  display: none;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.875em;
+  color: var(--text-danger);
+}
+
+.invalid-tooltip {
+  position: absolute;
+  top: 100%;
+  z-index: 5;
+  display: none;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  margin-top: 0.1rem;
+  font-size: 0.875rem;
+  color: var(--text-inverse);
+  background-color: var(--state-danger-bg);
+  border-radius: var(--border-radius-sm);
+}
+
+.is-invalid ~ .invalid-feedback,
+.is-invalid ~ .invalid-tooltip,
+.was-validated :invalid ~ .invalid-feedback,
+.was-validated :invalid ~ .invalid-tooltip {
+  display: block;
+}
+
+.form-control.is-invalid,
+.was-validated .form-control:invalid {
+  border-color: var(--text-danger);
+  
+  &:focus {
+    border-color: var(--text-danger);
+    box-shadow: 0 0 0 0.2rem var(--state-danger-bg);
+  }
+}
+
+.was-validated textarea.form-control:invalid,
+textarea.form-control.is-invalid {
+  padding-right: calc(token('components', 'input-padding-x-md') + 1.5rem);
+  background-position: top calc(token('components', 'input-padding-y-md') + 0.25rem) right token('components', 'input-padding-x-md');
+}
+
+.form-select.is-invalid,
+.was-validated .form-select:invalid {
+  border-color: var(--text-danger);
+  
+  &:focus {
+    border-color: var(--text-danger);
+    box-shadow: 0 0 0 0.2rem var(--state-danger-bg);
+  }
+}
+
+// Input group validation
+.input-group > .form-control:not(:focus).is-valid,
+.input-group > .form-select:not(:focus).is-valid,
+.was-validated .input-group > .form-control:not(:focus):valid,
+.was-validated .input-group > .form-select:not(:focus):valid {
+  z-index: 3;
+}
+
+.input-group > .form-control:not(:focus).is-invalid,
+.input-group > .form-select:not(:focus).is-invalid,
+.was-validated .input-group > .form-control:not(:focus):invalid,
+.was-validated .input-group > .form-select:not(:focus):invalid {
+  z-index: 3;
+}

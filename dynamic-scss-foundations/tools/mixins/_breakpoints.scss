@@ -1,0 +1,76 @@
+// dynamic-scss-foundations/tools/mixins/_breakpoints.scss
+@use 'sass:map';
+@use '../../tokens/primitives' as p;
+
+// Mixin to generate a media query for a given breakpoint
+@mixin up($breakpoint) {
+  @if map.has-key(p.$breakpoints, $breakpoint) {
+    $size: map.get(p.$breakpoints, $breakpoint);
+    @if $size == 0 {
+      @content; // For 'xs', apply styles directly without media query
+    } @else {
+      @media (min-width: $size) {
+        @content;
+      }
+    }
+  } @else {
+    @error "Breakpoint '#{$breakpoint}' not found in $breakpoints map.";
+  }
+}
+
+@mixin down($breakpoint) {
+  @if map.has-key(p.$breakpoints, $breakpoint) {
+    $size: map.get(p.$breakpoints, $breakpoint);
+    @if $size == 0 {
+       // Cannot go down from 0px, so do nothing or error
+       @error "Cannot use 'down' for breakpoint 'xs' (0px).";
+    } @else {
+      // Find the next breakpoint to get the max-width
+      $breakpoints-list: map.keys(p.$breakpoints);
+      $index: index($breakpoints-list, $breakpoint);
+      @if $index > 1 { // If not the first defined breakpoint after xs
+        $prev-bp-key: nth($breakpoints-list, $index - 1);
+        $prev-bp-size: map.get(p.$breakpoints, $prev-bp-key);
+        // max-width should be 1px less than the current breakpoint
+        @media (max-width: $size - 0.02px) { // 0.02px to avoid collision with min-width
+          @content;
+        }
+      } @else {
+         // if it's 'sm' and 'xs' is 0, then max-width is 'sm' - 1px
+         @media (max-width: $size - 0.02px) {
+           @content;
+         }
+      }
+    }
+  } @else {
+    @error "Breakpoint '#{$breakpoint}' not found in $breakpoints map.";
+  }
+}
+
+@mixin only($breakpoint) {
+  @if map.has-key(p.$breakpoints, $breakpoint) {
+    $min-size: map.get(p.$breakpoints, $breakpoint);
+    $breakpoints-list: map.keys(p.$breakpoints);
+    $index: index($breakpoints-list, $breakpoint);
+
+    @if $min-size == 0 { // 'xs' breakpoint
+      $next-bp-key: nth($breakpoints-list, $index + 1);
+      $next-bp-size: map.get(p.$breakpoints, $next-bp-key);
+      @media (max-width: $next-bp-size - 0.02px) {
+        @content;
+      }
+    } @else if $index < length($breakpoints-list) {
+      $next-bp-key: nth($breakpoints-list, $index + 1);
+      $next-bp-size: map.get(p.$breakpoints, $next-bp-key);
+      @media (min-width: $min-size) and (max-width: $next-bp-size - 0.02px) {
+        @content;
+      }
+    } @else { // Last breakpoint (e.g., 'xxl')
+      @media (min-width: $min-size) {
+        @content;
+      }
+    }
+  } @else {
+    @error "Breakpoint '#{$breakpoint}' not found in $breakpoints map.";
+  }
+}

@@ -1,0 +1,52 @@
+/* ==========================================================================
+   DESIGN SYSTEM - Main Stylesheet
+   ==========================================================================
+   
+   PROJECT: Enterprise Design System
+   AUTHOR: Senior Frontend Architect
+   DESCRIPTION: Scalable, themeable SCSS architecture using design tokens
+   
+   TABLE OF CONTENTS:
+   1. Abstracts - Variables, mixins, functions
+   2. Base - Reset, typography, utilities
+   3. Layout - Grid, spacing, structural elements
+   4. Themes - Light/dark mode definitions
+   5. Components - Reusable UI components
+   6. Pages - Page-specific styles
+   7. Utilities - Helper classes, overrides
+*/
+
+// 1. ABSTRACTS
+@import 'abstracts/functions';
+@import 'abstracts/mixins';
+@import 'abstracts/variables';
+@import 'abstracts/tokens';
+
+// 2. BASE
+@import 'base/reset';
+@import 'base/typography';
+@import 'base/base';
+
+// 3. LAYOUT
+@import 'layout/grid';
+@import 'layout/spacing';
+@import 'layout/layout';
+
+// 4. THEMES
+@import 'themes/light-theme';
+@import 'themes/dark-theme';
+@import 'themes/theme-modes';
+
+// 5. COMPONENTS
+@import 'components/button';
+@import 'components/card';
+@import 'components/input';
+@import 'components/modal';
+
+// 6. PAGES
+@import 'pages/home';
+@import 'pages/dashboard';
+
+// 7. UTILITIES
+@import 'utilities/helpers';
+@import 'utilities/utilities';

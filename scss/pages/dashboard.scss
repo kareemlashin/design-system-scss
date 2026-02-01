@@ -1,0 +1,250 @@
+// ============================================================================
+// PAGES - DASHBOARD PAGE STYLES
+// ============================================================================
+
+// Dashboard layout
+.dashboard-page {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 
+    "sidebar header"
+    "sidebar main";
+  min-height: 100vh;
+  
+  // Sidebar
+  .dashboard-sidebar {
+    grid-area: sidebar;
+    background-color: var(--surface-default);
+    border-right: var(--border-width) solid var(--border-default);
+    padding: spacing(4);
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: spacing(1);
+      
+      .nav-item {
+        padding: spacing(2) spacing(3);
+        border-radius: var(--border-radius-md);
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: var(--transition-normal);
+        
+        &:hover {
+          background-color: var(--bg-subtle);
+          color: var(--text-default);
+        }
+        
+        &.active {
+          background-color: var(--brand-primary-subtle);
+          color: var(--brand-primary);
+          font-weight: var(--font-weight-semibold);
+        }
+      }
+    }
+  }
+  
+  // Header
+  .dashboard-header {
+    grid-area: header;
+    padding: spacing(4);
+    border-bottom: var(--border-width) solid var(--border-default);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    .header-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-default);
+    }
+    
+    .header-actions {
+      display: flex;
+      gap: spacing(3);
+    }
+  }
+  
+  // Main content
+  .dashboard-main {
+    grid-area: main;
+    padding: spacing(6);
+    
+    .page-header {
+      margin-bottom: spacing(6);
+      
+      .page-title {
+        font-size: var(--font-size-2xl);
+        font-weight: var(--font-weight-bold);
+        color: var(--text-default);
+        margin-bottom: spacing(2);
+      }
+      
+      .page-description {
+        color: var(--text-secondary);
+      }
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: spacing(4);
+      margin-bottom: spacing(6);
+    }
+    
+    .stat-card {
+      background-color: var(--surface-default);
+      border: var(--border-width) solid var(--border-default);
+      border-radius: var(--border-radius-lg);
+      padding: spacing(4);
+      text-align: center;
+      
+      .stat-value {
+        font-size: var(--font-size-3xl);
+        font-weight: var(--font-weight-bold);
+        color: var(--text-default);
+        margin-bottom: spacing(1);
+      }
+      
+      .stat-label {
+        font-size: var(--font-size-sm);
+        color: var(--text-secondary);
+      }
+    }
+    
+    .chart-container {
+      background-color: var(--surface-default);
+      border: var(--border-width) solid var(--border-default);
+      border-radius: var(--border-radius-lg);
+      padding: spacing(4);
+      margin-bottom: spacing(6);
+    }
+    
+    .recent-activity {
+      background-color: var(--surface-default);
+      border: var(--border-width) solid var(--border-default);
+      border-radius: var(--border-radius-lg);
+      padding: spacing(4);
+      
+      .activity-header {
+        padding-bottom: spacing(3);
+        border-bottom: var(--border-width) solid var(--border-default);
+        margin-bottom: spacing(3);
+        
+        .activity-title {
+          font-size: var(--font-size-lg);
+          font-weight: var(--font-weight-semibold);
+          color: var(--text-default);
+        }
+      }
+      
+      .activity-list {
+        list-style: none;
+        padding: 0;
+        
+        .activity-item {
+          padding: spacing(3) 0;
+          border-bottom: var(--border-width) solid var(--border-subtle);
+          
+          &:last-child {
+            border-bottom: none;
+          }
+          
+          .activity-content {
+            display: flex;
+            align-items: center;
+            gap: spacing(3);
+            
+            .activity-icon {
+              width: 32px;
+              height: 32px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              background-color: var(--brand-primary-subtle);
+              border-radius: var(--border-radius-full);
+              color: var(--brand-primary);
+            }
+            
+            .activity-details {
+              flex: 1;
+              
+              .activity-title {
+                font-weight: var(--font-weight-medium);
+                color: var(--text-default);
+              }
+              
+              .activity-meta {
+                font-size: var(--font-size-sm);
+                color: var(--text-tertiary);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive adjustments for dashboard
+@include respond-to(md) {
+  .dashboard-page {
+    grid-template-columns: 200px 1fr;
+    
+    .dashboard-sidebar {
+      padding: spacing(3);
+    }
+  }
+}
+
+@include respond-to(sm) {
+  .dashboard-page {
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+      "header"
+      "main";
+    
+    .dashboard-sidebar {
+      display: none;
+    }
+    
+    .dashboard-main {
+      padding: spacing(4);
+    }
+  }
+}
+
+// Loading states
+.loading-skeleton {
+  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-muted) 50%, var(--bg-subtle) 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// Dark mode specific adjustments
+[data-theme="dark"] .dashboard-page {
+  .dashboard-sidebar {
+    background-color: var(--surface-subtle);
+  }
+  
+  .dashboard-main {
+    .stat-card,
+    .chart-container,
+    .recent-activity {
+      background-color: var(--surface-subtle);
+    }
+  }
+}

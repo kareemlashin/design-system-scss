@@ -1,0 +1,55 @@
+// dynamic-scss-foundations/utilities/generated/_flex.scss
+@use '../../tools' as t;
+
+$flex-direction-utilities: (
+  'row': row,
+  'row-reverse': row-reverse,
+  'column': column,
+  'column-reverse': column-reverse
+);
+@include t.generate-utilities($flex-direction-utilities, 'flex-direction', 'flex', true);
+
+$flex-wrap-utilities: (
+  'wrap': wrap,
+  'nowrap': nowrap,
+  'wrap-reverse': wrap-reverse
+);
+@include t.generate-utilities($flex-wrap-utilities, 'flex-wrap', 'flex', true);
+
+$justify-content-utilities: (
+  'start': flex-start,
+  'end': flex-end,
+  'center': center,
+  'between': space-between,
+  'around': space-around,
+  'evenly': space-evenly
+);
+@include t.generate-utilities($justify-content-utilities, 'justify-content', 'justify', true);
+
+$align-items-utilities: (
+  'start': flex-start,
+  'end': flex-end,
+  'center': center,
+  'baseline': baseline,
+  'stretch': stretch
+);
+@include t.generate-utilities($align-items-utilities, 'align-items', 'items', true);
+
+$align-self-utilities: (
+  'auto': auto,
+  'start': flex-start,
+  'end': flex-end,
+  'center': center,
+  'baseline': baseline,
+  'stretch': stretch
+);
+@include t.generate-utilities($align-self-utilities, 'align-self', 'self', true);
+
+$flex-grow-shrink-utilities: (
+  'grow-0': 0,
+  'grow-1': 1,
+  'shrink-0': 0,
+  'shrink-1': 1
+);
+@include t.generate-utilities($flex-grow-shrink-utilities, 'flex-grow', 'flex', true); // Re-using prefix for grow/shrink
+@include t.generate-utilities($flex-grow-shrink-utilities, 'flex-shrink', 'flex', true);

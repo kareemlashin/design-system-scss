@@ -1,0 +1,100 @@
+// ============================================================================
+// FRAMEWORKS - ANGULAR INTEGRATION
+// Angular-specific styles and utilities
+// ============================================================================
+
+@use '../core/mixins' as *;
+@use '../core/functions' as *;
+
+// Angular-specific component host styles
+:host {
+  // Ensure theme inheritance
+  display: contents;
+}
+
+// Angular CDK overlay styles
+.cdk-overlay-container {
+  position: fixed;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: var(--z-index-overlay);
+}
+
+.cdk-overlay-pane {
+  position: absolute;
+  pointer-events: auto;
+  box-sizing: border-box;
+  z-index: var(--z-index-overlay);
+}
+
+// Angular Material-like component styles
+.angular-button {
+  @extend .btn;
+  
+  // Additional Angular-specific styles
+  &[disabled],
+  &.disabled {
+    pointer-events: none;
+    opacity: var(--opacity-50);
+  }
+}
+
+.angular-card {
+  @extend .card;
+  
+  // Additional Angular-specific styles
+  display: block;
+}
+
+.angular-input {
+  @extend .form-control;
+  
+  // Additional Angular-specific styles
+  &[disabled] {
+    cursor: not-allowed;
+  }
+}
+
+// Angular-specific utility directives
+.mat-elevation-z0 { box-shadow: var(--shadow-none); }
+.mat-elevation-z1 { box-shadow: var(--shadow-xs); }
+.mat-elevation-z2 { box-shadow: var(--shadow-sm); }
+.mat-elevation-z3 { box-shadow: var(--shadow-md); }
+.mat-elevation-z4 { box-shadow: var(--shadow-lg); }
+.mat-elevation-z5 { box-shadow: var(--shadow-xl); }
+.mat-elevation-z6 { box-shadow: var(--shadow-2xl); }
+
+// Angular theming hooks
+.angular-theme {
+  // Theme variables that can be overridden
+  --angular-primary: var(--brand-primary);
+  --angular-accent: var(--brand-secondary);
+  --angular-warn: var(--text-danger);
+  
+  // Apply to components
+  .angular-primary { color: var(--angular-primary); }
+  .angular-accent { color: var(--angular-accent); }
+  .angular-warn { color: var(--angular-warn); }
+}
+
+// Angular-specific responsive utilities
+@each $breakpoint, $value in $breakpoints {
+  @if $breakpoint != 'xs' {
+    @media (min-width: $value) {
+      .angular-\#{$breakpoint}\:hidden {
+        display: none !important;
+      }
+      
+      .angular-\#{$breakpoint}\:block {
+        display: block !important;
+      }
+      
+      .angular-\#{$breakpoint}\:flex {
+        display: flex !important;
+      }
+    }
+  }
+}

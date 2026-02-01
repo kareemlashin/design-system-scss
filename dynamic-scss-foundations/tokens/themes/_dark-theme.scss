@@ -1,0 +1,40 @@
+// dynamic-scss-foundations/tokens/themes/_dark-theme.scss
+@use 'sass:map';
+@use '../primitives' as p;
+@use '../semantic' as s;
+@use '../../tools/functions' as f;
+
+$dark-overrides: (
+  'background': (
+    'surface': (
+      'base': f.get(p.$color-palette, 'gray', '900'),
+      'raised': f.get(p.$color-palette, 'gray', '800'),
+      'inset': f.get(p.$color-palette, 'gray', '700')
+    )
+  ),
+  'text': (
+    'color': (
+      'default': f.get(p.$color-palette, 'gray', '100'),
+      'muted': f.get(p.$color-palette, 'gray', '400'),
+      'on-interactive': f.get(p.$color-palette, 'gray', '900'),
+      'link': f.get(p.$color-palette, 'brand', 'accent'),
+    )
+  ),
+  'border': (
+    'color': (
+      'default': f.get(p.$color-palette, 'gray', '600'),
+      'subtle': f.get(p.$color-palette, 'gray', '700')
+    )
+  )
+);
+
+// Deep merge the overrides into the base semantic tokens
+$dark-theme: map.deep-merge(
+  (
+    'background': s.$semantic-background-tokens,
+    'text': s.$semantic-text-tokens,
+    'border': s.$semantic-border-tokens,
+    'state': s.$semantic-state-tokens
+  ), 
+  $dark-overrides
+);

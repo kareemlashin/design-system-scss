@@ -1,0 +1,136 @@
+// ============================================================================
+// TOKENS - SEMANTIC TOKENS
+// Semantic tokens: contextual meanings mapped to foundation tokens
+// ============================================================================
+
+@use 'foundations' as *;
+
+// Brand colors - Semantic tokens
+$brand-colors: (
+  // Primary brand colors
+  'brand-primary': map-get($color-palette, 'primary-600'),
+  'brand-primary-hover': map-get($color-palette, 'primary-700'),
+  'brand-primary-active': map-get($color-palette, 'primary-800'),
+  'brand-primary-subtle': map-get($color-palette, 'primary-100'),
+  'brand-primary-muted': map-get($color-palette, 'primary-200'),
+  
+  // Secondary brand colors
+  'brand-secondary': map-get($color-palette, 'secondary-600'),
+  'brand-secondary-hover': map-get($color-palette, 'secondary-700'),
+  'brand-secondary-active': map-get($color-palette, 'secondary-800'),
+  'brand-secondary-subtle': map-get($color-palette, 'secondary-100'),
+  'brand-secondary-muted': map-get($color-palette, 'secondary-200')
+);
+
+// Surface colors - Semantic tokens
+$surface-colors: (
+  'surface-default': map-get($color-palette, 'bg-default'),
+  'surface-subtle': map-get($color-palette, 'bg-subtle'),
+  'surface-muted': map-get($color-palette, 'bg-muted'),
+  'surface-strong': map-get($color-palette, 'bg-strong')
+);
+
+// Text colors - Semantic tokens
+$text-colors: (
+  'text-default': map-get($color-palette, 'text-default'),
+  'text-secondary': map-get($color-palette, 'text-secondary'),
+  'text-tertiary': map-get($color-palette, 'text-tertiary'),
+  'text-inverse': map-get($color-palette, 'text-inverse'),
+  'text-link': map-get($color-palette, 'text-link'),
+  'text-success': map-get($color-palette, 'success-700'),
+  'text-warning': map-get($color-palette, 'warning-700'),
+  'text-danger': map-get($color-palette, 'danger-700')
+);
+
+// Border colors - Semantic tokens
+$border-colors: (
+  'border-default': map-get($color-palette, 'border-default'),
+  'border-subtle': map-get($color-palette, 'border-subtle'),
+  'border-strong': map-get($color-palette, 'border-strong'),
+  'border-brand': map-get($brand-colors, 'brand-primary'),
+  'border-success': map-get($color-palette, 'success-500'),
+  'border-warning': map-get($color-palette, 'warning-500'),
+  'border-danger': map-get($color-palette, 'danger-500')
+);
+
+// State colors - Semantic tokens
+$state-colors: (
+  'state-success-bg': map-get($color-palette, 'success-50'),
+  'state-success-border': map-get($color-palette, 'success-200'),
+  'state-success-text': map-get($color-palette, 'success-700'),
+  'state-warning-bg': map-get($color-palette, 'warning-50'),
+  'state-warning-border': map-get($color-palette, 'warning-200'),
+  'state-warning-text': map-get($color-palette, 'warning-700'),
+  'state-danger-bg': map-get($color-palette, 'danger-50'),
+  'state-danger-border': map-get($color-palette, 'danger-200'),
+  'state-danger-text': map-get($color-palette, 'danger-700')
+);
+
+// Focus colors - Semantic tokens
+$focus-colors: (
+  'focus-default': map-get($color-palette, 'primary-500'),
+  'focus-warning': map-get($color-palette, 'warning-500'),
+  'focus-danger': map-get($color-palette, 'danger-500')
+);
+
+// Typography semantic tokens
+$typography-semantic: (
+  'font-family-sans': '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif',
+  'font-family-serif': 'Georgia, Cambria, "Times New Roman", Times, serif',
+  'font-family-mono': 'SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace'
+);
+
+// Spacing semantic tokens
+$spacing-semantic: (
+  'spacing-unit': 1rem,  // Base spacing unit
+  'container-padding': map-get($spacing-scale, '4'),  // Standard container padding
+  'section-spacing': map-get($spacing-scale, '12')   // Space between sections
+);
+
+// Component semantic tokens
+$component-semantic: (
+  // Button tokens
+  'button-padding-y-sm': map-get($spacing-scale, '1'),
+  'button-padding-x-sm': map-get($spacing-scale, '2'),
+  'button-font-size-sm': map-get($typography-scale, 'body-sm'),
+  'button-padding-y-md': map-get($spacing-scale, '2'),
+  'button-padding-x-md': map-get($spacing-scale, '4'),
+  'button-font-size-md': map-get($typography-scale, 'body-md'),
+  'button-padding-y-lg': map-get($spacing-scale, '3'),
+  'button-padding-x-lg': map-get($spacing-scale, '6'),
+  'button-font-size-lg': map-get($typography-scale, 'body-lg'),
+  
+  // Input tokens
+  'input-height-sm': 2rem,
+  'input-height-md': 2.25rem,
+  'input-height-lg': 2.75rem,
+  'input-padding-y-sm': map-get($spacing-scale, '1'),
+  'input-padding-x-sm': map-get($spacing-scale, '2'),
+  'input-padding-y-md': map-get($spacing-scale, '2'),
+  'input-padding-x-md': map-get($spacing-scale, '3'),
+  'input-padding-y-lg': map-get($spacing-scale, '3'),
+  'input-padding-x-lg': map-get($spacing-scale, '4'),
+  'input-font-size-sm': map-get($typography-scale, 'body-sm'),
+  'input-font-size-md': map-get($typography-scale, 'body-md'),
+  'input-font-size-lg': map-get($typography-scale, 'body-lg'),
+  
+  // Card tokens
+  'card-padding-sm': map-get($spacing-scale, '4'),
+  'card-padding-md': map-get($spacing-scale, '6'),
+  'card-padding-lg': map-get($spacing-scale, '8'),
+  'card-border-radius': map-get($border-radius, 'lg'),
+  'card-shadow': map-get($shadows, 'md')
+);
+
+// Combine all semantic tokens
+$semantic-tokens: (
+  'brand': $brand-colors,
+  'surface': $surface-colors,
+  'text': $text-colors,
+  'border': $border-colors,
+  'state': $state-colors,
+  'focus': $focus-colors,
+  'typography': $typography-semantic,
+  'spacing': $spacing-semantic,
+  'components': $component-semantic
+);

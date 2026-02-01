@@ -1,0 +1,41 @@
+// ============================================================================
+// ABSTRACTS - FUNCTIONS
+// ============================================================================
+
+// Token lookup function
+@function token($category, $item, $modifier: null) {
+  @if $modifier {
+    @return map-get(map-get($tokens, $category), #{$item}-#{$modifier});
+  } @else {
+    @return map-get(map-get($tokens, $category), $item);
+  }
+}
+
+// Color contrast function
+@function get-contrast-color($color) {
+  @if (lightness($color) > 50) {
+    @return #000000; // Light color, return dark text
+  } @else {
+    @return #ffffff; // Dark color, return light text
+  }
+}
+
+// Spacing scale function
+@function spacing($factor) {
+  @return calc(var(--spacing-unit) * #{$factor});
+}
+
+// Typography scale function
+@function font-size($scale) {
+  @return calc(var(--font-size-base) * #{$scale});
+}
+
+// Z-index function
+@function z-index($layer) {
+  @return map-get($z-index-scale, $layer);
+}
+
+// Opacity function
+@function opacity($level) {
+  @return map-get($opacity-scale, $level);
+}

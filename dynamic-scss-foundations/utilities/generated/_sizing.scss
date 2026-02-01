@@ -1,0 +1,89 @@
+// dynamic-scss-foundations/utilities/generated/_sizing.scss
+@use '../../tools' as t;
+
+// Width Utilities
+$width-utilities: (
+  '0': 0,
+  'auto': auto,
+  'full': 100%,
+  'screen': 100vw,
+  '1\/2': 50%,
+  '1\/3': 33.333333%,
+  '2\/3': 66.666667%,
+  '1\/4': 25%,
+  '3\/4': 75%,
+  '1\/5': 20%,
+  '2\/5': 40%,
+  '3\/5': 60%,
+  '4\/5': 80%,
+  '1\/6': 16.666667%,
+  '5\/6': 83.333333%,
+  '1\/12': 8.333333%,
+  '2\/12': 16.666667%, // Equivalent to 1/6
+  '3\/12': 25%,     // Equivalent to 1/4
+  '4\/12': 33.333333%, // Equivalent to 1/3
+  '5\/12': 41.666667%,
+  '6\/12': 50%,     // Equivalent to 1/2
+  '7\/12': 58.333333%,
+  '8\/12': 66.666667%, // Equivalent to 2/3
+  '9\/12': 75%,     // Equivalent to 3/4
+  '10\/12': 83.333333%, // Equivalent to 5/6
+  '11\/12': 91.666667%
+);
+@include t.generate-utilities($width-utilities, 'width', 'w', true);
+
+// Height Utilities
+$height-utilities: (
+  '0': 0,
+  'auto': auto,
+  'full': 100%,
+  'screen': 100vh,
+  '1\/2': 50%,
+  '1\/3': 33.333333%,
+  '2\/3': 66.666667%,
+  '1\/4': 25%,
+  '3\/4': 75%,
+  '1\/5': 20%,
+  '2\/5': 40%,
+  '3\/5': 60%,
+  '4\/5': 80%,
+  '1\/6': 16.666667%,
+  '5\/6': 83.333333%
+);
+@include t.generate-utilities($height-utilities, 'height', 'h', true);
+
+// Max-Width Utilities
+$max-width-utilities: (
+  '0': 0,
+  'full': 100%,
+  'none': none,
+  'screen-sm': p.get(p.$breakpoints, 'sm'),
+  'screen-md': p.get(p.$breakpoints, 'md'),
+  'screen-lg': p.get(p.$breakpoints, 'lg'),
+  'screen-xl': p.get(p.$breakpoints, 'xl'),
+  'screen-xxl': p.get(p.$breakpoints, 'xxl')
+);
+@include t.generate-utilities($max-width-utilities, 'max-width', 'max-w', true);
+
+// Min-Width Utilities
+$min-width-utilities: (
+  '0': 0,
+  'full': 100%
+);
+@include t.generate-utilities($min-width-utilities, 'min-width', 'min-w', true);
+
+// Max-Height Utilities
+$max-height-utilities: (
+  '0': 0,
+  'full': 100%,
+  'screen': 100vh
+);
+@include t.generate-utilities($max-height-utilities, 'max-height', 'max-h', true);
+
+// Min-Height Utilities
+$min-height-utilities: (
+  '0': 0,
+  'full': 100%,
+  'screen': 100vh
+);
+@include t.generate-utilities($min-height-utilities, 'min-height', 'min-h', true);

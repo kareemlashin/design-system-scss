@@ -1,0 +1,171 @@
+// ============================================================================
+// CORE - MIXINS
+// Mixins that leverage both SCSS tokens and CSS custom properties
+// ============================================================================
+
+@use 'tokens/foundations' as *;
+@use 'tokens/semantic' as *;
+@use 'tokens/component-tokens' as tokens;
+@use 'functions' as *;
+
+// Theme-aware color mixin
+@mixin theme-color($property, $category, $name) {
+  #{$property}: token($category, $name);
+  
+  // Also set as CSS custom property for runtime theming
+  @if $category == 'colors' {
+    --#{$category}-#{$name}: #{token($category, $name)};
+  }
+}
+
+// Responsive mixin using breakpoints
+@mixin respond-to($breakpoint) {
+  $bp-value: breakpoint($breakpoint);
+  @if $bp-value != null {
+    @media (min-width: $bp-value) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint '#{$breakpoint}' does not exist in $breakpoints map.";
+  }
+}
+
+// Elevation/shadow mixin
+@mixin elevation($level) {
+  @if map-has-key($shadows, $level) {
+    box-shadow: map-get($shadows, $level);
+  } @else {
+    box-shadow: token('shadows', $level);
+  }
+}
+
+// Focus style mixin
+@mixin focus-style($color: token('focus', 'focus-default')) {
+  outline: 2px solid $color;
+  outline-offset: 2px;
+}
+
+// Typography mixin
+@mixin typography($scale, $weight: null, $line-height: null) {
+  font-size: font-size($scale);
+  @if $weight {
+    font-weight: token('font-weights', $weight);
+  }
+  @if $line-height {
+    line-height: $line-height;
+  }
+}
+
+// Animation mixin
+@mixin animation($animation-name, $duration: token('transitions', 'normal'), $timing-function: ease, $delay: 0s, $iteration-count: 1) {
+  animation: $animation-name $duration $timing-function $delay $iteration-count;
+}
+
+// Transition mixin
+@mixin transition($properties..., $duration: token('transitions', 'normal'), $timing-function: ease) {
+  @if length($properties) == 0 {
+    transition: all $duration $timing-function;
+  } @else {
+    transition: $properties $duration $timing-function;
+  }
+}
+
+// Visually hidden mixin (for accessibility)
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// Component token mixin
+@mixin component-token($component, $token) {
+  $css-var-name: tokens.get-css-var($component, $token);
+  @if $css-var-name != null {
+    #{$token}: var(#{$css-var-name});
+  }
+}
+
+// Component style mixin
+@mixin component-style($component) {
+  @if map-has-key($component-tokens, $component) {
+    $tokens: map-get($component-tokens, $component);
+    @each $token, $config in $tokens {
+      $css-var-name: map-get($config, 'css-var');
+      @if $css-var-name != null {
+        #{$token}: var(#{$css-var-name});
+      }
+    }
+  }
+}
+
+// Utility class generator
+@mixin generate-utility($prefix, $map, $property) {
+  @each $name, $value in $map {
+    .#{$prefix}-#{$name} {
+      #{$property}: $value;
+    }
+  }
+}
+
+// Responsive utility generator
+@mixin generate-responsive-utility($prefix, $map, $property) {
+  @each $name, $value in $map {
+    .#{$prefix}-#{$name} {
+      #{$property}: $value;
+    }
+    
+    @each $breakpoint, $bp-value in $breakpoints {
+      @if $breakpoint != 'xs' {
+        @media (min-width: $bp-value) {
+          .#{$prefix}-#{$breakpoint}\:#{$name} {
+            #{$property}: $value;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Gradient mixin
+@mixin gradient($start-color, $end-color) {
+  background: $start-color;
+  background: linear-gradient(135deg, $start-color 0%, $end-color 100%);
+}
+
+// Border radius mixin
+@mixin border-radius($radius: token('border-radius', 'md')) {
+  border-radius: $radius;
+}
+
+// Button reset mixin
+@mixin button-reset {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  text-align: inherit;
+  text-decoration: none;
+}
+
+// Card reset mixin
+@mixin card-reset {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}

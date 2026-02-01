@@ -1,0 +1,135 @@
+// ============================================================================
+// CORE - VARIABLES
+// CSS custom properties for runtime theming
+// ============================================================================
+
+@use 'tokens/foundations' as *;
+@use 'tokens/semantic' as *;
+@use 'functions' as *;
+
+// Define CSS custom properties for all semantic tokens
+:root {
+  // Brand colors
+  --brand-primary: #{map-get($brand-colors, 'brand-primary')};
+  --brand-primary-hover: #{map-get($brand-colors, 'brand-primary-hover')};
+  --brand-primary-active: #{map-get($brand-colors, 'brand-primary-active')};
+  --brand-primary-subtle: #{map-get($brand-colors, 'brand-primary-subtle')};
+  --brand-primary-muted: #{map-get($brand-colors, 'brand-primary-muted')};
+  
+  --brand-secondary: #{map-get($brand-colors, 'brand-secondary')};
+  --brand-secondary-hover: #{map-get($brand-colors, 'brand-secondary-hover')};
+  --brand-secondary-active: #{map-get($brand-colors, 'brand-secondary-active')};
+  --brand-secondary-subtle: #{map-get($brand-colors, 'brand-secondary-subtle')};
+  --brand-secondary-muted: #{map-get($brand-colors, 'brand-secondary-muted')};
+  
+  // Surface colors
+  --surface-default: #{map-get($surface-colors, 'surface-default')};
+  --surface-subtle: #{map-get($surface-colors, 'surface-subtle')};
+  --surface-muted: #{map-get($surface-colors, 'surface-muted')};
+  --surface-strong: #{map-get($surface-colors, 'surface-strong')};
+  
+  // Text colors
+  --text-default: #{map-get($text-colors, 'text-default')};
+  --text-secondary: #{map-get($text-colors, 'text-secondary')};
+  --text-tertiary: #{map-get($text-colors, 'text-tertiary')};
+  --text-inverse: #{map-get($text-colors, 'text-inverse')};
+  --text-link: #{map-get($text-colors, 'text-link')};
+  --text-success: #{map-get($text-colors, 'text-success')};
+  --text-warning: #{map-get($text-colors, 'text-warning')};
+  --text-danger: #{map-get($text-colors, 'text-danger')};
+  
+  // Border colors
+  --border-default: #{map-get($border-colors, 'border-default')};
+  --border-subtle: #{map-get($border-colors, 'border-subtle')};
+  --border-strong: #{map-get($border-colors, 'border-strong')};
+  --border-brand: #{map-get($border-colors, 'border-brand')};
+  --border-success: #{map-get($border-colors, 'border-success')};
+  --border-warning: #{map-get($border-colors, 'border-warning')};
+  --border-danger: #{map-get($border-colors, 'border-danger')};
+  
+  // State colors
+  --state-success-bg: #{map-get($state-colors, 'state-success-bg')};
+  --state-success-border: #{map-get($state-colors, 'state-success-border')};
+  --state-success-text: #{map-get($state-colors, 'state-success-text')};
+  --state-warning-bg: #{map-get($state-colors, 'state-warning-bg')};
+  --state-warning-border: #{map-get($state-colors, 'state-warning-border')};
+  --state-warning-text: #{map-get($state-colors, 'state-warning-text')};
+  --state-danger-bg: #{map-get($state-colors, 'state-danger-bg')};
+  --state-danger-border: #{map-get($state-colors, 'state-danger-border')};
+  --state-danger-text: #{map-get($state-colors, 'state-danger-text')};
+  
+  // Focus colors
+  --focus-default: #{map-get($focus-colors, 'focus-default')};
+  --focus-warning: #{map-get($focus-colors, 'focus-warning')};
+  --focus-danger: #{map-get($focus-colors, 'focus-danger')};
+  
+  // Typography
+  --font-family-sans: #{map-get($typography-semantic, 'font-family-sans')};
+  --font-family-serif: #{map-get($typography-semantic, 'font-family-serif')};
+  --font-family-mono: #{map-get($typography-semantic, 'font-family-mono')};
+  
+  // Spacing
+  --spacing-unit: #{map-get($spacing-semantic, 'spacing-unit')};
+  --container-padding: #{map-get($spacing-semantic, 'container-padding')};
+  --section-spacing: #{map-get($spacing-semantic, 'section-spacing')};
+  
+  // Transitions
+  --transition-fast: #{map-get($transitions, 'fast')};
+  --transition-normal: #{map-get($transitions, 'normal')};
+  --transition-slow: #{map-get($transitions, 'slow')};
+  
+  // Opacity
+  --opacity-0: #{map-get($opacity, '0')};
+  --opacity-5: #{map-get($opacity, '5')};
+  --opacity-10: #{map-get($opacity, '10')};
+  --opacity-20: #{map-get($opacity, '20')};
+  --opacity-25: #{map-get($opacity, '25')};
+  --opacity-30: #{map-get($opacity, '30')};
+  --opacity-40: #{map-get($opacity, '40')};
+  --opacity-50: #{map-get($opacity, '50')};
+  --opacity-60: #{map-get($opacity, '60')};
+  --opacity-70: #{map-get($opacity, '70')};
+  --opacity-75: #{map-get($opacity, '75')};
+  --opacity-80: #{map-get($opacity, '80')};
+  --opacity-90: #{map-get($opacity, '90')};
+  --opacity-95: #{map-get($opacity, '95')};
+  --opacity-100: #{map-get($opacity, '100')};
+  
+  // Z-index
+  --z-index-auto: #{map-get($z-index, 'auto')};
+  --z-index-base: #{map-get($z-index, 'base')};
+  --z-index-dropdown: #{map-get($z-index, 'dropdown')};
+  --z-index-sticky: #{map-get($z-index, 'sticky')};
+  --z-index-fixed: #{map-get($z-index, 'fixed')};
+  --z-index-overlay: #{map-get($z-index, 'overlay')};
+  --z-index-modal: #{map-get($z-index, 'modal')};
+  --z-index-popover: #{map-get($z-index, 'popover')};
+  --z-index-tooltip: #{map-get($z-index, 'tooltip')};
+  --z-index-toast: #{map-get($z-index, 'toast')};
+  
+  // Border radius
+  --border-radius-none: #{map-get($border-radius, 'none')};
+  --border-radius-sm: #{map-get($border-radius, 'sm')};
+  --border-radius-md: #{map-get($border-radius, 'md')};
+  --border-radius-lg: #{map-get($border-radius, 'lg')};
+  --border-radius-xl: #{map-get($border-radius, 'xl')};
+  --border-radius-2xl: #{map-get($border-radius, '2xl')};
+  --border-radius-3xl: #{map-get($border-radius, '3xl')};
+  --border-radius-full: #{map-get($border-radius, 'full')};
+  
+  // Shadows
+  --shadow-none: #{map-get($shadows, 'none')};
+  --shadow-xs: #{map-get($shadows, 'xs')};
+  --shadow-sm: #{map-get($shadows, 'sm')};
+  --shadow-md: #{map-get($shadows, 'md')};
+  --shadow-lg: #{map-get($shadows, 'lg')};
+  --shadow-xl: #{map-get($shadows, 'xl')};
+  --shadow-2xl: #{map-get($shadows, '2xl')};
+}
+
+// Export SCSS variables for backward compatibility
+$brand-primary: map-get($brand-colors, 'brand-primary');
+$brand-secondary: map-get($brand-colors, 'brand-secondary');
+$text-default: map-get($text-colors, 'text-default');
+$bg-default: map-get($surface-colors, 'surface-default');
+$border-default: map-get($border-colors, 'border-default');

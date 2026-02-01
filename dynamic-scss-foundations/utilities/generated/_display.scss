@@ -1,0 +1,15 @@
+// dynamic-scss-foundations/utilities/generated/_display.scss
+@use '../../tools' as t;
+
+$display-utilities: (
+  'block': block,
+  'inline': inline,
+  'inline-block': inline-block,
+  'flex': flex,
+  'inline-flex': inline-flex,
+  'grid': grid,
+  'inline-grid': inline-grid,
+  'none': none,
+);
+
+@include t.generate-utilities($display-utilities, 'display', 'd', true);

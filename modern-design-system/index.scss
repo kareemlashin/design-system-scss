@@ -1,0 +1,45 @@
+// ============================================================================
+// MODERN DESIGN SYSTEM - Main Entry Point
+// Modern architecture using @use/@forward and hybrid token system
+// ============================================================================
+
+// Core foundation
+@use 'tokens/foundations' as *;
+@use 'tokens/semantic' as *;
+@use 'tokens/component-tokens' as *;
+
+// Theme definitions
+@use 'themes/light-theme' as *;
+@use 'themes/dark-theme' as *;
+@use 'themes/theme-utilities' as *;
+
+// Core utilities
+@use 'core/mixins' as *;
+@use 'core/functions' as *;
+@use 'core/variables' as *;
+
+// Components
+@use 'components/button' as *;
+@use 'components/card' as *;
+@use 'components/input' as *;
+@use 'components/modal' as *;
+
+// Utilities
+@use 'utilities/layout' as *;
+@use 'utilities/spacing' as *;
+@use 'utilities/color' as *;
+
+// Framework integrations
+@use 'frameworks/angular' as *;
+@use 'frameworks/react' as *;
+@use 'frameworks/vue' as *;
+
+// Export namespaces for external use
+@forward 'tokens/foundations';
+@forward 'tokens/semantic';
+@forward 'tokens/component-tokens';
+@forward 'themes/light-theme';
+@forward 'themes/dark-theme';
+@forward 'core/mixins';
+@forward 'core/functions';
+@forward 'core/variables';

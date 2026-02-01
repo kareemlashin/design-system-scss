@@ -1,0 +1,360 @@
+// ============================================================================
+// COMPONENTS - CARD
+// Theme-aware card component using hybrid token system
+// ============================================================================
+
+@use '../core/mixins' as *;
+@use '../core/functions' as *;
+@use '../tokens/component-tokens' as tokens;
+@use '../tokens/foundations' as *;
+@use '../tokens/semantic' as *;
+
+// Base card styles using component tokens
+.card {
+  // Use component tokens for consistent styling
+  padding: var(--card-padding-md);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+  background-color: var(--card-bg);
+  border: var(--border-width, 1px) solid var(--card-border-color);
+  transition: var(--card-transition);
+  
+  // Hover effect for interactive cards
+  &:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+  
+  // Focus state for accessible cards
+  &:focus {
+    @include focus-style;
+  }
+  
+  // Disabled state
+  &.disabled {
+    opacity: var(--opacity-50);
+    pointer-events: none;
+  }
+}
+
+// Card header
+.card-header {
+  padding: var(--card-padding-md) var(--card-padding-md) #{spacing(2)} var(--card-padding-md);
+  border-bottom: var(--border-width, 1px) solid var(--card-border-color);
+  margin: var(--card-padding-md) var(--card-padding-md) #{spacing(2)} var(--card-padding-md);
+  
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+// Card body
+.card-body {
+  padding: var(--card-padding-md);
+  flex: 1 1 auto;
+  
+  &:first-child {
+    padding-top: 0;
+  }
+  
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+// Card footer
+.card-footer {
+  padding: #{spacing(2)} var(--card-padding-md) var(--card-padding-md) var(--card-padding-md);
+  border-top: var(--border-width, 1px) solid var(--card-border-color);
+  margin: #{spacing(2)} var(--card-padding-md) var(--card-padding-md) var(--card-padding-md);
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Card title
+.card-title {
+  margin-bottom: spacing(2);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-default);
+  
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+// Card subtitle
+.card-subtitle {
+  margin-top: spacing(1);
+  margin-bottom: spacing(2);
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+// Card text
+.card-text {
+  margin-bottom: spacing(2);
+  color: var(--text-default);
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Card image
+.card-img {
+  width: 100%;
+  border-radius: calc(var(--card-border-radius) - var(--border-width, 1px));
+}
+
+.card-img-top {
+  width: 100%;
+  border-top-left-radius: calc(var(--card-border-radius) - var(--border-width, 1px));
+  border-top-right-radius: calc(var(--card-border-radius) - var(--border-width, 1px));
+}
+
+.card-img-bottom {
+  width: 100%;
+  border-bottom-right-radius: calc(var(--card-border-radius) - var(--border-width, 1px));
+  border-bottom-left-radius: calc(var(--card-border-radius) - var(--border-width, 1px));
+}
+
+// Card link
+.card-link {
+  color: var(--text-link);
+  
+  &:hover {
+    text-decoration: underline;
+  }
+  
+  &:focus {
+    @include focus-style;
+  }
+}
+
+// Card list group
+.card-list-group {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  
+  .list-group-item {
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+    
+    &:first-child {
+      border-top: 0;
+    }
+    
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+}
+
+// Card variants
+.card-primary {
+  border-left: 4px solid var(--brand-primary);
+}
+
+.card-success {
+  border-left: 4px solid var(--text-success);
+}
+
+.card-warning {
+  border-left: 4px solid var(--text-warning);
+}
+
+.card-danger {
+  border-left: 4px solid var(--text-danger);
+}
+
+// Card sizes
+.card-sm {
+  padding: var(--card-padding-sm);
+  
+  .card-header,
+  .card-body,
+  .card-footer {
+    padding: var(--card-padding-sm);
+  }
+}
+
+.card-lg {
+  padding: var(--card-padding-lg);
+  
+  .card-header,
+  .card-body,
+  .card-footer {
+    padding: var(--card-padding-lg);
+  }
+}
+
+// Card with no shadow
+.card-flat {
+  box-shadow: none;
+  border: var(--border-width, 1px) solid var(--card-border-color);
+}
+
+// Card with hover effect disabled
+.card-no-hover {
+  &:hover {
+    transform: none;
+    box-shadow: var(--card-shadow);
+  }
+}
+
+// Card groups
+.card-group {
+  display: flex;
+  flex-direction: column;
+  
+  .card {
+    margin-bottom: spacing(4);
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  @include respond-to(md) {
+    flex-flow: row wrap;
+    
+    .card {
+      flex: 1 0 0%;
+      margin-bottom: 0;
+      
+      + .card {
+        margin-left: 0;
+        border-left: 0;
+      }
+      
+      &:first-child {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        
+        .card-img-top,
+        .card-header {
+          border-top-right-radius: 0;
+        }
+        
+        .card-img-bottom,
+        .card-footer {
+          border-bottom-right-radius: 0;
+        }
+      }
+      
+      &:last-child {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        
+        .card-img-top,
+        .card-header {
+          border-top-left-radius: 0;
+        }
+        
+        .card-img-bottom,
+        .card-footer {
+          border-bottom-left-radius: 0;
+        }
+      }
+      
+      &:only-child {
+        border-radius: var(--card-border-radius);
+        
+        .card-img-top,
+        .card-header {
+          border-top-left-radius: var(--card-border-radius);
+          border-top-right-radius: var(--card-border-radius);
+        }
+        
+        .card-img-bottom,
+        .card-footer {
+          border-bottom-right-radius: var(--card-border-radius);
+          border-bottom-left-radius: var(--card-border-radius);
+        }
+      }
+      
+      &:not(:first-child):not(:last-child) {
+        border-radius: 0;
+        
+        .card-img-top,
+        .card-img-bottom,
+        .card-header,
+        .card-footer {
+          border-radius: 0;
+        }
+      }
+    }
+  }
+}
+
+// Card deck
+.card-deck {
+  display: flex;
+  flex-direction: column;
+  
+  .card {
+    margin-bottom: spacing(4);
+  }
+  
+  @include respond-to(md) {
+    flex-flow: row wrap;
+    margin-right: -#{spacing(2)};
+    margin-left: -#{spacing(2)};
+    
+    .card {
+      display: flex;
+      flex: 1 0 0%;
+      flex-direction: column;
+      margin-right: spacing(2);
+      margin-bottom: 0;
+      margin-left: spacing(2);
+    }
+  }
+}
+
+// Card columns
+.card-columns {
+  @include respond-to(md) {
+    column-count: 3;
+    column-gap: spacing(4);
+    orphans: 1;
+    widows: 1;
+    
+    .card {
+      display: inline-block;
+      width: 100%;
+      margin-bottom: spacing(4);
+    }
+  }
+}
+
+// Responsive card classes
+@each $breakpoint, $value in $breakpoints {
+  @if $breakpoint != 'xs' {
+    @media (min-width: $value) {
+      .card-\#{$breakpoint}\:horizontal {
+        display: flex;
+        
+        .card-img,
+        .card-img-top,
+        .card-img-bottom {
+          flex: 0 0 auto;
+          width: 200px;
+          
+          & + .card-body {
+            flex: 1;
+          }
+        }
+      }
+    }
+  }
+}

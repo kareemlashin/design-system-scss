@@ -1,0 +1,11 @@
+// dynamic-scss-foundations/tokens/themes/_light-theme.scss
+@use '../semantic' as s;
+
+// The light theme is the default, so it uses the semantic tokens directly.
+// We still define it as a map to be consistent with the theme engine.
+$light-theme: (
+  'background': s.$semantic-background-tokens,
+  'text': s.$semantic-text-tokens,
+  'border': s.$semantic-border-tokens,
+  'state': s.$semantic-state-tokens
+);

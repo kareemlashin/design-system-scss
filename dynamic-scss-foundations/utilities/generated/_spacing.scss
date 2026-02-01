@@ -1,0 +1,28 @@
+// dynamic-scss-foundations/utilities/generated/_spacing.scss
+@use '../../tools' as t;
+@use '../../tokens/primitives' as p;
+
+// Universal Margin/Padding (applies to all logical sides)
+@include t.generate-utilities(p.$spacing, 'margin', 'm', true);
+@include t.generate-utilities(p.$spacing, 'padding', 'p', true);
+
+// Margin Block (vertical)
+@include t.generate-utilities(p.$spacing, 'margin-block', 'mb', true);
+@include t.generate-utilities(p.$spacing, 'margin-block-start', 'mbs', true);
+@include t.generate-utilities(p.$spacing, 'margin-block-end', 'mbe', true);
+
+// Margin Inline (horizontal)
+@include t.generate-utilities(p.$spacing, 'margin-inline', 'mi', true);
+@include t.generate-utilities(p.$spacing, 'margin-inline-start', 'mis', true);
+@include t.generate-utilities(p.$spacing, 'margin-inline-end', 'mie', true);
+
+
+// Padding Block (vertical)
+@include t.generate-utilities(p.$spacing, 'padding-block', 'pb', true);
+@include t.generate-utilities(p.$spacing, 'padding-block-start', 'pbs', true);
+@include t.generate-utilities(p.$spacing, 'padding-block-end', 'pbe', true);
+
+// Padding Inline (horizontal)
+@include t.generate-utilities(p.$spacing, 'padding-inline', 'pi', true);
+@include t.generate-utilities(p.$spacing, 'padding-inline-start', 'pis', true);
+@include t.generate-utilities(p.$spacing, 'padding-inline-end', 'pie', true);

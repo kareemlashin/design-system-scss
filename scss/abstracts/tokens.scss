@@ -1,0 +1,281 @@
+// ============================================================================
+// ABSTRACTS - DESIGN TOKENS
+// ============================================================================
+
+// Base color palette (foundation tokens)
+$base-colors: (
+  // Primary colors
+  'primary-50': #eef2ff,
+  'primary-100': #e0e7ff,
+  'primary-200': #c7d2fe,
+  'primary-300': #a5b4fc,
+  'primary-400': #818cf8,
+  'primary-500': #6366f1,
+  'primary-600': #4f46e5,
+  'primary-700': #4338ca,
+  'primary-800': #3730a3,
+  'primary-900': #312e81,
+  
+  // Secondary colors
+  'secondary-50': #f0f9ff,
+  'secondary-100': #e0f2fe,
+  'secondary-200': #bae6fd,
+  'secondary-300': #7dd3fc,
+  'secondary-400': #38bdf8,
+  'secondary-500': #0ea5e9,
+  'secondary-600': #0284c7,
+  'secondary-700': #0369a1,
+  'secondary-800': #075985,
+  'secondary-900': #0c4a6e,
+  
+  // Success colors
+  'success-50': #f0fdf4,
+  'success-100': #dcfce7,
+  'success-200': #bbf7d0,
+  'success-300': #86efac,
+  'success-400': #4ade80,
+  'success-500': #22c55e,
+  'success-600': #16a34a,
+  'success-700': #15803d,
+  'success-800': #166534,
+  'success-900': #14532d,
+  
+  // Warning colors
+  'warning-50': #fffbeb,
+  'warning-100': #fef3c7,
+  'warning-200': #fde68a,
+  'warning-300': #fcd34d,
+  'warning-400': #fbbf24,
+  'warning-500': #f59e0b,
+  'warning-600': #d97706,
+  'warning-700': #b45309,
+  'warning-800': #92400e,
+  'warning-900': #78350f,
+  
+  // Danger colors
+  'danger-50': #fef2f2,
+  'danger-100': #fee2e2,
+  'danger-200': #fecaca,
+  'danger-300': #fca5a5,
+  'danger-400': #f87171,
+  'danger-500': #ef4444,
+  'danger-600': #dc2626,
+  'danger-700': #b91c1c,
+  'danger-800': #991b1b,
+  'danger-900': #7f1d1d,
+  
+  // Neutral/grayscale colors
+  'neutral-50': #f9fafb,
+  'neutral-100': #f3f4f6,
+  'neutral-200': #e5e7eb,
+  'neutral-300': #d1d5db,
+  'neutral-400': #9ca3af,
+  'neutral-500': #6b7280,
+  'neutral-600': #4b5563,
+  'neutral-700': #374151,
+  'neutral-800': #1f2937,
+  'neutral-900': #111827,
+  
+  // Background colors
+  'bg-default': #ffffff,
+  'bg-subtle': #f9fafb,
+  'bg-muted': #f3f4f6,
+  'bg-strong': #1f2937,
+  
+  // Text colors
+  'text-default': #1f2937,
+  'text-secondary': #6b7280,
+  'text-tertiary': #9ca3af,
+  'text-inverse': #ffffff,
+  'text-link': #4f46e5,
+  
+  // Border colors
+  'border-default': #d1d5db,
+  'border-subtle': #e5e7eb,
+  'border-strong': #9ca3af,
+  
+  // Focus colors
+  'focus-default': #4f46e5,
+  'focus-warning': #f59e0b,
+  'focus-danger': #ef4444
+);
+
+// Semantic color tokens (theme-aware)
+$semantic-colors: (
+  // Brand colors
+  'brand-primary': map-get($base-colors, 'primary-600'),
+  'brand-primary-hover': map-get($base-colors, 'primary-700'),
+  'brand-primary-active': map-get($base-colors, 'primary-800'),
+  'brand-primary-subtle': map-get($base-colors, 'primary-100'),
+  'brand-primary-muted': map-get($base-colors, 'primary-200'),
+  
+  // Surface colors
+  'surface-default': map-get($base-colors, 'bg-default'),
+  'surface-subtle': map-get($base-colors, 'bg-subtle'),
+  'surface-muted': map-get($base-colors, 'bg-muted'),
+  'surface-strong': map-get($base-colors, 'bg-strong'),
+  
+  // Text colors
+  'text-default': map-get($base-colors, 'text-default'),
+  'text-secondary': map-get($base-colors, 'text-secondary'),
+  'text-tertiary': map-get($base-colors, 'text-tertiary'),
+  'text-inverse': map-get($base-colors, 'text-inverse'),
+  'text-link': map-get($base-colors, 'text-link'),
+  'text-success': map-get($base-colors, 'success-700'),
+  'text-warning': map-get($base-colors, 'warning-700'),
+  'text-danger': map-get($base-colors, 'danger-700'),
+  
+  // Border colors
+  'border-default': map-get($base-colors, 'border-default'),
+  'border-subtle': map-get($base-colors, 'border-subtle'),
+  'border-strong': map-get($base-colors, 'border-strong'),
+  'border-brand': map-get($base-colors, 'brand-primary'),
+  'border-success': map-get($base-colors, 'success-500'),
+  'border-warning': map-get($base-colors, 'warning-500'),
+  'border-danger': map-get($base-colors, 'danger-500'),
+  
+  // State colors
+  'state-success-bg': map-get($base-colors, 'success-50'),
+  'state-success-border': map-get($base-colors, 'success-200'),
+  'state-success-text': map-get($base-colors, 'success-700'),
+  'state-warning-bg': map-get($base-colors, 'warning-50'),
+  'state-warning-border': map-get($base-colors, 'warning-200'),
+  'state-warning-text': map-get($base-colors, 'warning-700'),
+  'state-danger-bg': map-get($base-colors, 'danger-50'),
+  'state-danger-border': map-get($base-colors, 'danger-200'),
+  'state-danger-text': map-get($base-colors, 'danger-700'),
+  
+  // Focus colors
+  'focus-default': map-get($base-colors, 'focus-default'),
+  'focus-warning': map-get($base-colors, 'focus-warning'),
+  'focus-danger': map-get($base-colors, 'focus-danger')
+);
+
+// Spacing scale tokens
+$spacing-scale: (
+  '0': 0,
+  '1': 0.25rem,  // 4px
+  '2': 0.5rem,   // 8px
+  '3': 0.75rem,  // 12px
+  '4': 1rem,     // 16px
+  '5': 1.25rem,  // 20px
+  '6': 1.5rem,   // 24px
+  '8': 2rem,     // 32px
+  '10': 2.5rem,  // 40px
+  '12': 3rem,    // 48px
+  '16': 4rem,    // 64px
+  '20': 5rem,    // 80px
+  '24': 6rem,    // 96px
+  '32': 8rem,    // 128px
+  '40': 10rem,   // 160px
+  '48': 12rem,   // 192px
+  '56': 14rem,   // 224px
+  '64': 16rem    // 256px
+);
+
+// Typography tokens
+$typography-scale: (
+  'display-4xl': 3rem,
+  'display-3xl': 2.5rem,
+  'display-2xl': 2.25rem,
+  'display-xl': 1.875rem,
+  'display-lg': 1.5rem,
+  'display-md': 1.25rem,
+  'display-sm': 1.125rem,
+  'display-xs': 1rem,
+  'heading-4xl': 2.25rem,
+  'heading-3xl': 2rem,
+  'heading-2xl': 1.75rem,
+  'heading-xl': 1.5rem,
+  'heading-lg': 1.25rem,
+  'heading-md': 1.125rem,
+  'heading-sm': 1rem,
+  'heading-xs': 0.875rem,
+  'body-xl': 1.25rem,
+  'body-lg': 1.125rem,
+  'body-md': 1rem,
+  'body-sm': 0.875rem,
+  'body-xs': 0.75rem
+);
+
+// Font weight tokens
+$font-weight-tokens: (
+  'thin': 100,
+  'extralight': 200,
+  'light': 300,
+  'normal': 400,
+  'medium': 500,
+  'semibold': 600,
+  'bold': 700,
+  'extrabold': 800,
+  'black': 900
+);
+
+// Border radius tokens
+$border-radius-tokens: (
+  'none': 0,
+  'sm': 0.125rem,
+  'md': 0.25rem,
+  'lg': 0.5rem,
+  'xl': 0.75rem,
+  '2xl': 1rem,
+  '3xl': 1.5rem,
+  'full': 9999px
+);
+
+// Shadow/elevation tokens
+$shadow-tokens: (
+  'none': none,
+  'xs': 0 1px 2px 0 rgba(0, 0, 0, 0.05),
+  'sm': 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06),
+  'md': 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06),
+  'lg': 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05),
+  'xl': 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04),
+  '2xl': 0 25px 50px -12px rgba(0, 0, 0, 0.25)
+);
+
+// Component-specific tokens
+$component-tokens: (
+  // Button tokens
+  'button-padding-y-sm': 0.25rem,
+  'button-padding-x-sm': 0.5rem,
+  'button-font-size-sm': map-get($typography-scale, 'body-sm'),
+  'button-padding-y-md': 0.5rem,
+  'button-padding-x-md': 0.75rem,
+  'button-font-size-md': map-get($typography-scale, 'body-md'),
+  'button-padding-y-lg': 0.75rem,
+  'button-padding-x-lg': 1rem,
+  'button-font-size-lg': map-get($typography-scale, 'body-lg'),
+  
+  // Input tokens
+  'input-height-sm': 2rem,
+  'input-height-md': 2.25rem,
+  'input-height-lg': 2.75rem,
+  'input-padding-y-sm': 0.25rem,
+  'input-padding-x-sm': 0.5rem,
+  'input-padding-y-md': 0.5rem,
+  'input-padding-x-md': 0.75rem,
+  'input-padding-y-lg': 0.75rem,
+  'input-padding-x-lg': 1rem,
+  'input-font-size-sm': map-get($typography-scale, 'body-sm'),
+  'input-font-size-md': map-get($typography-scale, 'body-md'),
+  'input-font-size-lg': map-get($typography-scale, 'body-lg'),
+  
+  // Card tokens
+  'card-padding-sm': 1rem,
+  'card-padding-md': 1.5rem,
+  'card-padding-lg': 2rem,
+  'card-border-radius': map-get($border-radius-tokens, 'lg'),
+  'card-shadow': map-get($shadow-tokens, 'md')
+);
+
+// Combine all tokens
+$tokens: (
+  'colors': map-merge($base-colors, $semantic-colors),
+  'spacing': $spacing-scale,
+  'typography': $typography-scale,
+  'font-weights': $font-weight-tokens,
+  'border-radius': $border-radius-tokens,
+  'shadows': $shadow-tokens,
+  'components': $component-tokens
+);

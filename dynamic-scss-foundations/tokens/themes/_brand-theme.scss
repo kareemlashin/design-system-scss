@@ -1,0 +1,29 @@
+// dynamic-scss-foundations/tokens/themes/_brand-theme.scss
+@use 'sass:map';
+@use '../primitives' as p;
+@use '../semantic' as s;
+@use '../../tools/functions' as f;
+
+$brand-overrides: (
+  'background': (
+    'interactive': (
+      'default': f.get(p.$color-palette, 'brand', 'accent'),
+      'hover': f.get(p.$color-palette, 'brand', 'primary')
+    )
+  ),
+  'text': (
+    'color': (
+       'link': f.get(p.$color-palette, 'brand', 'accent')
+    )
+  )
+);
+
+$brand-theme: map.deep-merge(
+  (
+    'background': s.$semantic-background-tokens,
+    'text': s.$semantic-text-tokens,
+    'border': s.$semantic-border-tokens,
+    'state': s.$semantic-state-tokens
+  ), 
+  $brand-overrides
+);

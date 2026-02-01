@@ -1,0 +1,91 @@
+// ============================================================================
+// ABSTRACTS - MIXINS
+// ============================================================================
+
+// Theme-aware color mixin
+@mixin theme-color($property, $token-category, $token-item, $modifier: null) {
+  #{$property}: token($token-category, $token-item, $modifier);
+  
+  // Support for theme switching
+  @media (prefers-color-scheme: dark) {
+    [data-theme="auto"] & {
+      #{$property}: token($token-category, #{$token-item}-dark, $modifier);
+    }
+  }
+  
+  [data-theme="dark"] & {
+    #{$property}: token($token-category, #{$token-item}-dark, $modifier);
+  }
+}
+
+// Responsive breakpoint mixin
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == mobile {
+    @media (max-width: 767px) { @content; }
+  }
+  @else if $breakpoint == tablet {
+    @media (min-width: 768px) and (max-width: 1023px) { @content; }
+  }
+  @else if $breakpoint == desktop {
+    @media (min-width: 1024px) { @content; }
+  }
+  @else if $breakpoint == wide {
+    @media (min-width: 1200px) { @content; }
+  }
+}
+
+// Elevation/shadow mixin
+@mixin elevation($level) {
+  box-shadow: var(--elevation-#{$level});
+}
+
+// Focus styles mixin
+@mixin focus-style {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+// Typography mixin
+@mixin typography($scale, $weight: null, $line-height: null) {
+  font-size: font-size($scale);
+  @if $weight {
+    font-weight: $weight;
+  }
+  @if $line-height {
+    line-height: $line-height;
+  }
+}
+
+// Animation mixin
+@mixin animation($animation-name, $duration: 0.3s, $timing-function: ease, $delay: 0s, $iteration-count: 1) {
+  animation: $animation-name $duration $timing-function $delay $iteration-count;
+}
+
+// Transition mixin
+@mixin transition($properties..., $duration: 0.3s, $timing-function: ease) {
+  @if length($properties) == 0 {
+    transition: all $duration $timing-function;
+  } @else {
+    transition: $properties $duration $timing-function;
+  }
+}
+
+// Visually hidden mixin (for accessibility)
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// Container queries mixin (when supported)
+@mixin container($name, $min-width: null, $max-width: null) {
+  @container #{$name} (min-width: #{$min-width}) {
+    @content;
+  }
+}

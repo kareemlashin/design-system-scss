@@ -1,0 +1,40 @@
+// dynamic-scss-foundations/utilities/generated/_borders.scss
+@use '../../tools' as t;
+@use '../../tokens/primitives' as p;
+@use '../../tokens/semantic' as s;
+@use '../../tools/functions' as f;
+@use 'sass:map';
+
+// Border Widths (using a custom map for simple numbers for now)
+$border-widths: (
+  '0': 0,
+  '1': 1px,
+  '2': 2px,
+  '4': 4px
+);
+@include t.generate-utilities($border-widths, 'border-width', 'border', true);
+@include t.generate-utilities($border-widths, 'border-top-width', 'border-t', true);
+@include t.generate-utilities($border-widths, 'border-right-width', 'border-r', true);
+@include t.generate-utilities($border-widths, 'border-bottom-width', 'border-b', true);
+@include t.generate-utilities($border-widths, 'border-left-width', 'border-l', true);
+
+// Border Styles
+$border-styles: (
+  'solid': solid,
+  'dashed': dashed,
+  'dotted': dotted,
+  'double': double,
+  'none': none
+);
+@include t.generate-utilities($border-styles, 'border-style', 'border', true);
+
+// Border Colors (from semantic tokens)
+$semantic-border-colors: f.get(s.$semantic-border-tokens, 'color');
+@include t.generate-utilities($semantic-border-colors, 'border-color', 'border', true);
+
+// Border Radii (from primitive tokens)
+@include t.generate-utilities(p.$radius, 'border-radius', 'rounded', true);
+@include t.generate-utilities(p.$radius, 'border-top-left-radius', 'rounded-tl', true);
+@include t.generate-utilities(p.$radius, 'border-top-right-radius', 'rounded-tr', true);
+@include t.generate-utilities(p.$radius, 'border-bottom-left-radius', 'rounded-bl', true);
+@include t.generate-utilities(p.$radius, 'border-bottom-right-radius', 'rounded-br', true);

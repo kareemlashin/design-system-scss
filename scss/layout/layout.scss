@@ -1,0 +1,126 @@
+// ============================================================================
+// LAYOUT - LAYOUT STRUCTURE
+// ============================================================================
+
+// Common layout patterns
+.layout-container {
+  display: grid;
+  grid-template-areas: 
+    "header header header"
+    "sidebar main aside"
+    "footer footer footer";
+  grid-template-columns: 240px 1fr 240px;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  gap: spacing(4);
+  padding: spacing(4);
+}
+
+.layout-header {
+  grid-area: header;
+  padding: spacing(3) spacing(4);
+  background-color: var(--surface-subtle);
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+
+.layout-sidebar {
+  grid-area: sidebar;
+  padding: spacing(4);
+  background-color: var(--surface-default);
+  border-right: var(--border-width) solid var(--border-default);
+}
+
+.layout-main {
+  grid-area: main;
+  padding: spacing(4);
+}
+
+.layout-aside {
+  grid-area: aside;
+  padding: spacing(4);
+  background-color: var(--surface-subtle);
+  border-left: var(--border-width) solid var(--border-default);
+}
+
+.layout-footer {
+  grid-area: footer;
+  padding: spacing(4);
+  background-color: var(--surface-subtle);
+  border-top: var(--border-width) solid var(--border-default);
+}
+
+// Two-column layout
+.layout-two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: spacing(6);
+  padding: spacing(4);
+}
+
+// Three-column layout
+.layout-three-column {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: spacing(6);
+  padding: spacing(4);
+}
+
+// Centered content layout
+.layout-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: spacing(4);
+}
+
+// Card-based layout
+.layout-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: spacing(4);
+  padding: spacing(4);
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .layout-container {
+    grid-template-areas: 
+      "header"
+      "main"
+      "sidebar"
+      "aside"
+      "footer";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto auto;
+  }
+  
+  .layout-two-column,
+  .layout-three-column {
+    grid-template-columns: 1fr;
+    gap: spacing(4);
+  }
+}
+
+// Sticky sidebar layout
+.layout-sticky-sidebar {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+  
+  .layout-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+// Full-width section
+.section-full-width {
+  width: 100%;
+  max-width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}

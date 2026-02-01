@@ -1,0 +1,16 @@
+// dynamic-scss-foundations/utilities/generated/_typography.scss
+@use '../../tools' as t;
+@use '../../tokens/semantic' as s;
+@use '../../tools/functions' as f;
+
+// Generate text color utilities (non-responsive)
+$text-colors: f.get(s.$semantic-text-tokens, 'color');
+@include t.generate-utilities($text-colors, 'color', 'text');
+
+// Generate font size utilities (responsive)
+$font-sizes: f.get(s.$semantic-text-tokens, 'font-size');
+@include t.generate-utilities($font-sizes, 'font-size', 'font', true);
+
+// Generate font weight utilities (responsive)
+$font-weights: f.get(s.$semantic-text-tokens, 'font-weight');
+@include t.generate-utilities($font-weights, 'font-weight', 'font', true);

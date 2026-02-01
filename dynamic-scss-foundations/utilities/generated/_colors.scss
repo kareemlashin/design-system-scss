@@ -1,0 +1,12 @@
+@use '../../tools' as t;
+@use '../../tokens/primitives' as p;
+@use '../../tokens/semantic' as s; // Ensure semantic tokens are aliased as 's'
+
+// Generate background color utilities from the semantic map
+@include t.generate-utilities(s.$semantic-background-tokens, 'background-color', 'bg', true);
+
+// Generate fill utilities from the primitive color palette
+@include t.generate-utilities(p.$color-palette, 'fill', 'fill', true);
+
+// Generate stroke utilities from the primitive color palette
+@include t.generate-utilities(p.$color-palette, 'stroke', 'stroke', true);

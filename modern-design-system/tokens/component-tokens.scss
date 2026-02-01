@@ -1,0 +1,94 @@
+// ============================================================================
+// TOKENS - COMPONENT TOKENS
+// Component-specific tokens with CSS custom property mapping
+// ============================================================================
+
+@use 'foundations' as *;
+@use 'semantic' as *;
+
+// Component tokens with CSS variable mapping
+$component-tokens: (
+  // Button component tokens
+  'button': (
+    'primary-bg': ('css-var': '--button-primary-bg', 'value': map-get($brand-colors, 'brand-primary')),
+    'primary-hover-bg': ('css-var': '--button-primary-hover-bg', 'value': map-get($brand-colors, 'brand-primary-hover')),
+    'primary-active-bg': ('css-var': '--button-primary-active-bg', 'value': map-get($brand-colors, 'brand-primary-active')),
+    'primary-text': ('css-var': '--button-primary-text', 'value': map-get($text-colors, 'text-inverse')),
+    'secondary-bg': ('css-var': '--button-secondary-bg', 'value': map-get($surface-colors, 'surface-subtle')),
+    'secondary-hover-bg': ('css-var': '--button-secondary-hover-bg', 'value': map-get($surface-colors, 'surface-muted')),
+    'secondary-active-bg': ('css-var': '--button-secondary-active-bg', 'value': map-get($text-colors, 'text-tertiary')),
+    'secondary-text': ('css-var': '--button-secondary-text', 'value': map-get($text-colors, 'text-default')),
+    'border-radius': ('css-var': '--button-border-radius', 'value': map-get($border-radius, 'md')),
+    'transition': ('css-var': '--button-transition', 'value': map-get($transitions, 'normal')),
+    'focus-ring': ('css-var': '--button-focus-ring', 'value': #{map-get($brand-colors, 'brand-primary')} 0 0 0 0.2rem #{map-get($brand-colors, 'brand-primary-subtle')})
+  ),
+  
+  // Card component tokens
+  'card': (
+    'bg': ('css-var': '--card-bg', 'value': map-get($surface-colors, 'surface-default')),
+    'border-color': ('css-var': '--card-border-color', 'value': map-get($border-colors, 'border-default')),
+    'border-radius': ('css-var': '--card-border-radius', 'value': map-get($component-semantic, 'card-border-radius')),
+    'shadow': ('css-var': '--card-shadow', 'value': map-get($component-semantic, 'card-shadow')),
+    'transition': ('css-var': '--card-transition', 'value': map-get($transitions, 'normal'))
+  ),
+  
+  // Input component tokens
+  'input': (
+    'bg': ('css-var': '--input-bg', 'value': map-get($surface-colors, 'surface-default')),
+    'border-color': ('css-var': '--input-border-color', 'value': map-get($border-colors, 'border-default')),
+    'border-color-focus': ('css-var': '--input-border-color-focus', 'value': map-get($brand-colors, 'brand-primary')),
+    'border-color-error': ('css-var': '--input-border-color-error', 'value': map-get($text-colors, 'text-danger')),
+    'text-color': ('css-var': '--input-text-color', 'value': map-get($text-colors, 'text-default')),
+    'placeholder-color': ('css-var': '--input-placeholder-color', 'value': map-get($text-colors, 'text-tertiary')),
+    'border-radius': ('css-var': '--input-border-radius', 'value': map-get($border-radius, 'md')),
+    'transition': ('css-var': '--input-transition', 'value': map-get($transitions, 'normal')),
+    'focus-shadow': ('css-var': '--input-focus-shadow', 'value': 0 0 0 0.2rem #{map-get($brand-colors, 'brand-primary-subtle')})
+  ),
+  
+  // Modal component tokens
+  'modal': (
+    'bg': ('css-var': '--modal-bg', 'value': map-get($surface-colors, 'surface-default')),
+    'backdrop-bg': ('css-var': '--modal-backdrop-bg', 'value': rgba(0, 0, 0, 0.5)),
+    'border-color': ('css-var': '--modal-border-color', 'value': map-get($border-colors, 'border-default')),
+    'border-radius': ('css-var': '--modal-border-radius', 'value': map-get($border-radius, 'lg')),
+    'shadow': ('css-var': '--modal-shadow', 'value': map-get($shadows, 'xl')),
+    'z-index': ('css-var': '--modal-z-index', 'value': map-get($z-index, 'modal'))
+  )
+);
+
+// Generate CSS custom properties from tokens
+:root {
+  @each $component, $tokens in $component-tokens {
+    @each $token, $config in $tokens {
+      @if map-has-key($config, 'css-var') and map-has-key($config, 'value') {
+        #{map-get($config, 'css-var')}: #{map-get($config, 'value')};
+      }
+    }
+  }
+}
+
+// Export component tokens
+@function get-component-token($component, $token) {
+  @if map-has-key($component-tokens, $component) {
+    $component-map: map-get($component-tokens, $component);
+    @if map-has-key($component-map, $token) {
+      $token-config: map-get($component-map, $token);
+      @return map-get($token-config, 'value');
+    }
+  }
+  @return null;
+}
+
+// Export CSS variable name
+@function get-css-var($component, $token) {
+  @if map-has-key($component-tokens, $component) {
+    $component-map: map-get($component-tokens, $component);
+    @if map-has-key($component-map, $token) {
+      $token-config: map-get($component-map, $token);
+      @if map-has-key($token-config, 'css-var') {
+        @return map-get($token-config, 'css-var');
+      }
+    }
+  }
+  @return null;
+}

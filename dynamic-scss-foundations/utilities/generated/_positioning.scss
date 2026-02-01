@@ -1,0 +1,55 @@
+// dynamic-scss-foundations/utilities/generated/_positioning.scss
+@use '../../tools' as t;
+@use '../../tokens/primitives' as p;
+@use '../../tools/functions' as f;
+@use 'sass:map';
+
+// Position property
+$position-utilities: (
+  'static': static,
+  'relative': relative,
+  'absolute': absolute,
+  'fixed': fixed,
+  'sticky': sticky
+);
+@include t.generate-utilities($position-utilities, 'position', 'pos', true);
+
+// Z-Index
+@include t.generate-utilities(p.$z-index, 'z-index', 'z', true);
+
+// Top, Right, Bottom, Left offsets
+$offset-utilities: (
+  '0': 0,
+  'auto': auto,
+  'full': 100%,
+  '1\/2': 50%,
+  '1\/4': 25%,
+  '3\/4': 75%
+);
+
+// Add spacing tokens to offsets
+@each $key, $value in p.$spacing {
+  $offset-utilities: map.set($offset-utilities, $key, $value);
+  $offset-utilities: map.set($offset-utilities, '-#{$key}', -#{$value}); // Negative values
+}
+
+@include t.generate-utilities($offset-utilities, 'top', 'top', true);
+@include t.generate-utilities($offset-utilities, 'right', 'right', true);
+@include t.generate-utilities($offset-utilities, 'bottom', 'bottom', true);
+@include t.generate-utilities($offset-utilities, 'left', 'left', true);
+
+// Inset shorthand
+$inset-utilities: (
+  '0': 0,
+  'auto': auto
+);
+@include t.generate-utilities($inset-utilities, 'inset', 'inset', true);
+
+// Negative inset
+$negative-inset-utilities: (
+  '0': -0, // Not strictly negative, but for consistency
+);
+@each $key, $value in p.$spacing {
+  $negative-inset-utilities: map.set($negative-inset-utilities, '#{$key}', -#{$value});
+}
+@include t.generate-utilities($negative-inset-utilities, 'inset', '-inset', true);

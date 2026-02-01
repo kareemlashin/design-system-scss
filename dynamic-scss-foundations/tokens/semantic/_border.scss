@@ -1,0 +1,19 @@
+// dynamic-scss-foundations/tokens/semantic/_border.scss
+@use '../primitives' as p;
+@use '../../tools/functions' as f;
+
+$semantic-border-tokens: (
+  'color': (
+    'default': f.get(p.$color-palette, 'gray', '400'),
+    'subtle': f.get(p.$color-palette, 'gray', '200')
+  ),
+  'radius': (
+    'interactive': f.get(p.$radius, 'md'),
+    'surface': f.get(p.$radius, 'lg'),
+    'field': f.get(p.$radius, 'sm')
+  ),
+  'width': (
+    'default': 1px,
+    'strong': 2px
+  )
+);

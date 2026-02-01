@@ -1,0 +1,140 @@
+// ============================================================================
+// LAYOUT - SPACING
+// ============================================================================
+
+// Margin utilities
+@each $size, $value in $spacing-scale {
+  .m-\#{$size} { margin: $value; }
+  .mt-\#{$size} { margin-top: $value; }
+  .mr-\#{$size} { margin-right: $value; }
+  .mb-\#{$size} { margin-bottom: $value; }
+  .ml-\#{$size} { margin-left: $value; }
+  .mx-\#{$size} { 
+    margin-left: $value; 
+    margin-right: $value; 
+  }
+  .my-\#{$size} { 
+    margin-top: $value; 
+    margin-bottom: $value; 
+  }
+}
+
+// Negative margins
+@each $size, $value in $spacing-scale {
+  @if $size != 0 {
+    .m-n#{$size} { margin: #{-$value}; }
+    .mt-n#{$size} { margin-top: #{-$value}; }
+    .mr-n#{$size} { margin-right: #{-$value}; }
+    .mb-n#{$size} { margin-bottom: #{-$value}; }
+    .ml-n#{$size} { margin-left: #{-$value}; }
+    .mx-n#{$size} { 
+      margin-left: #{-$value}; 
+      margin-right: #{-$value}; 
+    }
+    .my-n#{$size} { 
+      margin-top: #{-$value}; 
+      margin-bottom: #{-$value}; 
+    }
+  }
+}
+
+// Padding utilities
+@each $size, $value in $spacing-scale {
+  .p-\#{$size} { padding: $value; }
+  .pt-\#{$size} { padding-top: $value; }
+  .pr-\#{$size} { padding-right: $value; }
+  .pb-\#{$size} { padding-bottom: $value; }
+  .pl-\#{$size} { padding-left: $value; }
+  .px-\#{$size} { 
+    padding-left: $value; 
+    padding-right: $value; 
+  }
+  .py-\#{$size} { 
+    padding-top: $value; 
+    padding-bottom: $value; 
+  }
+}
+
+// Responsive spacing classes
+@each $breakpoint, $value in $breakpoints {
+  @if $breakpoint != 'xs' {
+    @media (min-width: $value) {
+      @each $size, $spacing-value in $spacing-scale {
+        .m-\#{$breakpoint}\:#{$size} { margin: $spacing-value; }
+        .mt-\#{$breakpoint}\:#{$size} { margin-top: $spacing-value; }
+        .mr-\#{$breakpoint}\:#{$size} { margin-right: $spacing-value; }
+        .mb-\#{$breakpoint}\:#{$size} { margin-bottom: $spacing-value; }
+        .ml-\#{$breakpoint}\:#{$size} { margin-left: $spacing-value; }
+        .mx-\#{$breakpoint}\:#{$size} { 
+          margin-left: $spacing-value; 
+          margin-right: $spacing-value; 
+        }
+        .my-\#{$breakpoint}\:#{$size} { 
+          margin-top: $spacing-value; 
+          margin-bottom: $spacing-value; 
+        }
+        
+        .p-\#{$breakpoint}\:#{$size} { padding: $spacing-value; }
+        .pt-\#{$breakpoint}\:#{$size} { padding-top: $spacing-value; }
+        .pr-\#{$breakpoint}\:#{$size} { padding-right: $spacing-value; }
+        .pb-\#{$breakpoint}\:#{$size} { padding-bottom: $spacing-value; }
+        .pl-\#{$breakpoint}\:#{$size} { padding-left: $spacing-value; }
+        .px-\#{$breakpoint}\:#{$size} { 
+          padding-left: $spacing-value; 
+          padding-right: $spacing-value; 
+        }
+        .py-\#{$breakpoint}\:#{$size} { 
+          padding-top: $spacing-value; 
+          padding-bottom: $spacing-value; 
+        }
+      }
+    }
+  }
+}
+
+// Position utilities
+.position-static { position: static; }
+.position-relative { position: relative; }
+.position-absolute { position: absolute; }
+.position-fixed { position: fixed; }
+.position-sticky { position: sticky; }
+
+.top-0 { top: 0; }
+.right-0 { right: 0; }
+.bottom-0 { bottom: 0; }
+.left-0 { left: 0; }
+
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.inset-y-0 { top: 0; bottom: 0; }
+.inset-x-0 { right: 0; left: 0; }
+
+// Sizing utilities
+.w-full { width: 100%; }
+.w-screen { width: 100vw; }
+.h-full { height: 100%; }
+.h-screen { height: 100vh; }
+
+.max-w-full { max-width: 100%; }
+.min-h-screen { min-height: 100vh; }
+
+// Display utilities
+.d-none { display: none; }
+.d-block { display: block; }
+.d-inline { display: inline; }
+.d-inline-block { display: inline-block; }
+.d-flex { display: flex; }
+.d-grid { display: grid; }
+
+// Responsive display classes
+@each $breakpoint, $value in $breakpoints {
+  @if $breakpoint != 'xs' {
+    @media (min-width: $value) {
+      .d-\#{$breakpoint}\:none { display: none; }
+      .d-\#{$breakpoint}\:block { display: block; }
+      .d-\#{$breakpoint}\:inline { display: inline; }
+      .d-\#{$breakpoint}\:inline-block { display: inline-block; }
+      .d-\#{$breakpoint}\:flex { display: flex; }
+      .d-\#{$breakpoint}\:grid { display: grid; }
+    }
+  }
+}

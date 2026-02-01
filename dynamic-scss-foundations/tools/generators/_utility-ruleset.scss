@@ -1,0 +1,20 @@
+// dynamic-scss-foundations/tools/generators/_utility-ruleset.scss
+@use 'sass:meta';
+
+// This is a private helper mixin. It's responsible for recursively
+// generating the final CSS rule for a given utility class.
+// It can optionally prepend a responsive breakpoint prefix.
+@mixin ruleset($map, $property, $prefix: '', $bp-prefix: '') {
+   @each $key, $value in $map {
+    $class-name: if($prefix == '', $key, '#{$prefix}-#{$key}');
+    
+    @if meta.type-of($value) == 'map' {
+      @include ruleset($value, $property, $class-name, $bp-prefix);
+    } @else {
+      $responsive-prefix: if($bp-prefix == '', '', '#{$bp-prefix}\:');
+      .#{$responsive-prefix}#{$class-name} {
+        #{$property}: #{$value};
+      }
+    }
+  }
+}

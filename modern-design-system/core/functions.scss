@@ -1,0 +1,117 @@
+// ============================================================================
+// CORE - FUNCTIONS
+// Functions that work with both SCSS tokens and CSS custom properties
+// ============================================================================
+
+@use 'tokens/foundations' as *;
+@use 'tokens/semantic' as *;
+@use 'tokens/component-tokens' as tokens;
+
+// Get token value by category and name
+@function token($category, $name) {
+  @if map-has-key($foundation-tokens, $category) {
+    $category-map: map-get($foundation-tokens, $category);
+    @if map-has-key($category-map, $name) {
+      @return map-get($category-map, $name);
+    }
+  }
+  
+  @if map-has-key($semantic-tokens, $category) {
+    $category-map: map-get($semantic-tokens, $category);
+    @if map-has-key($category-map, $name) {
+      @return map-get($category-map, $name);
+    }
+  }
+  
+  @return null;
+}
+
+// Get CSS custom property name for a token
+@function css-var($category, $name) {
+  @if $category == 'component' {
+    @return tokens.get-css-var($name, 'bg'); // Default to bg for component tokens
+  }
+  
+  @return var(--#{$category}-#{$name});
+}
+
+// Get token with fallback to CSS custom property
+@function token-or-css-var($category, $name, $fallback: null) {
+  $token-value: token($category, $name);
+  @if $token-value != null {
+    @return $token-value;
+  }
+  
+  @if $fallback != null {
+    @return $fallback;
+  }
+  
+  @return var(--#{$category}-#{$name});
+}
+
+// Color manipulation functions
+@function tint($color, $percentage) {
+  @return mix(white, $color, $percentage);
+}
+
+@function shade($color, $percentage) {
+  @return mix(black, $color, $percentage);
+}
+
+@function adjust-opacity($color, $opacity) {
+  @return rgba($color, $opacity);
+}
+
+// Spacing functions
+@function spacing($factor) {
+  @if map-has-key($spacing-scale, $factor) {
+    @return map-get($spacing-scale, $factor);
+  }
+  @return $factor * 1rem; // Fallback calculation
+}
+
+// Typography functions
+@function font-size($scale) {
+  @if map-has-key($typography-scale, $scale) {
+    @return map-get($typography-scale, $scale);
+  }
+  @return $scale * 1rem; // Fallback calculation
+}
+
+// Z-index functions
+@function z-index($layer) {
+  @if map-has-key($z-index, $layer) {
+    @return map-get($z-index, $layer);
+  }
+  @return $layer;
+}
+
+// Opacity functions
+@function opacity($level) {
+  @if map-has-key($opacity, $level) {
+    @return map-get($opacity, $level);
+  }
+  @return $level;
+}
+
+// Breakpoint functions
+@function breakpoint($name) {
+  @if map-has-key($breakpoints, $name) {
+    @return map-get($breakpoints, $name);
+  }
+  @return null;
+}
+
+// Component token function
+@function component-token($component, $token) {
+  @return tokens.get-component-token($component, $token);
+}
+
+// Component CSS variable function
+@function component-css-var($component, $token) {
+  $css-var-name: tokens.get-css-var($component, $token);
+  @if $css-var-name != null {
+    @return var(#{$css-var-name});
+  }
+  @return null;
+}

@@ -1,0 +1,156 @@
+// ============================================================================
+// THEMES - DARK THEME
+// Dark theme definition using CSS custom properties
+// ============================================================================
+
+@use '../tokens/foundations' as *;
+@use '../tokens/semantic' as *;
+@use '../core/functions' as *;
+
+// Dark theme CSS custom properties
+[data-theme="dark"] {
+  // Brand colors (adjusted for dark theme)
+  --brand-primary: #{map-get($color-palette, 'primary-400')};
+  --brand-primary-hover: #{map-get($color-palette, 'primary-300')};
+  --brand-primary-active: #{map-get($color-palette, 'primary-200')};
+  --brand-primary-subtle: #{map-get($color-palette, 'primary-900')};
+  --brand-primary-muted: #{map-get($color-palette, 'primary-800')};
+  
+  --brand-secondary: #{map-get($color-palette, 'secondary-400')};
+  --brand-secondary-hover: #{map-get($color-palette, 'secondary-300')};
+  --brand-secondary-active: #{map-get($color-palette, 'secondary-200')};
+  --brand-secondary-subtle: #{map-get($color-palette, 'secondary-900')};
+  --brand-secondary-muted: #{map-get($color-palette, 'secondary-800')};
+  
+  // Surface colors (darker variants)
+  --surface-default: #{map-get($color-palette, 'neutral-900')};
+  --surface-subtle: #{map-get($color-palette, 'neutral-800')};
+  --surface-muted: #{map-get($color-palette, 'neutral-700')};
+  --surface-strong: #{map-get($color-palette, 'neutral-100')};
+  
+  // Text colors (lighter variants)
+  --text-default: #{map-get($color-palette, 'neutral-100')};
+  --text-secondary: #{map-get($color-palette, 'neutral-300')};
+  --text-tertiary: #{map-get($color-palette, 'neutral-400')};
+  --text-inverse: #{map-get($color-palette, 'neutral-900')};
+  --text-link: #{map-get($color-palette, 'primary-300')};
+  --text-success: #{map-get($color-palette, 'success-300')};
+  --text-warning: #{map-get($color-palette, 'warning-300')};
+  --text-danger: #{map-get($color-palette, 'danger-300')};
+  
+  // Border colors (darker variants)
+  --border-default: #{map-get($color-palette, 'neutral-700')};
+  --border-subtle: #{map-get($color-palette, 'neutral-800')};
+  --border-strong: #{map-get($color-palette, 'neutral-500')};
+  --border-brand: var(--brand-primary);
+  --border-success: #{map-get($color-palette, 'success-500')};
+  --border-warning: #{map-get($color-palette, 'warning-500')};
+  --border-danger: #{map-get($color-palette, 'danger-500')};
+  
+  // State colors (darker backgrounds)
+  --state-success-bg: #{map-get($color-palette, 'success-900')};
+  --state-success-border: #{map-get($color-palette, 'success-700')};
+  --state-success-text: #{map-get($color-palette, 'success-200')};
+  --state-warning-bg: #{map-get($color-palette, 'warning-900')};
+  --state-warning-border: #{map-get($color-palette, 'warning-700')};
+  --state-warning-text: #{map-get($color-palette, 'warning-200')};
+  --state-danger-bg: #{map-get($color-palette, 'danger-900')};
+  --state-danger-border: #{map-get($color-palette, 'danger-700')};
+  --state-danger-text: #{map-get($color-palette, 'danger-200')};
+  
+  // Focus colors (brighter for contrast)
+  --focus-default: #{map-get($color-palette, 'primary-400')};
+  --focus-warning: #{map-get($color-palette, 'warning-400')};
+  --focus-danger: #{map-get($color-palette, 'danger-400')};
+}
+
+// Automatic dark theme based on system preference
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] {
+    // Brand colors (adjusted for dark theme)
+    --brand-primary: #{map-get($color-palette, 'primary-400')};
+    --brand-primary-hover: #{map-get($color-palette, 'primary-300')};
+    --brand-primary-active: #{map-get($color-palette, 'primary-200')};
+    --brand-primary-subtle: #{map-get($color-palette, 'primary-900')};
+    --brand-primary-muted: #{map-get($color-palette, 'primary-800')};
+    
+    --brand-secondary: #{map-get($color-palette, 'secondary-400')};
+    --brand-secondary-hover: #{map-get($color-palette, 'secondary-300')};
+    --brand-secondary-active: #{map-get($color-palette, 'secondary-200')};
+    --brand-secondary-subtle: #{map-get($color-palette, 'secondary-900')};
+    --brand-secondary-muted: #{map-get($color-palette, 'secondary-800')};
+    
+    // Surface colors (darker variants)
+    --surface-default: #{map-get($color-palette, 'neutral-900')};
+    --surface-subtle: #{map-get($color-palette, 'neutral-800')};
+    --surface-muted: #{map-get($color-palette, 'neutral-700')};
+    --surface-strong: #{map-get($color-palette, 'neutral-100')};
+    
+    // Text colors (lighter variants)
+    --text-default: #{map-get($color-palette, 'neutral-100')};
+    --text-secondary: #{map-get($color-palette, 'neutral-300')};
+    --text-tertiary: #{map-get($color-palette, 'neutral-400')};
+    --text-inverse: #{map-get($color-palette, 'neutral-900')};
+    --text-link: #{map-get($color-palette, 'primary-300')};
+    --text-success: #{map-get($color-palette, 'success-300')};
+    --text-warning: #{map-get($color-palette, 'warning-300')};
+    --text-danger: #{map-get($color-palette, 'danger-300')};
+    
+    // Border colors (darker variants)
+    --border-default: #{map-get($color-palette, 'neutral-700')};
+    --border-subtle: #{map-get($color-palette, 'neutral-800')};
+    --border-strong: #{map-get($color-palette, 'neutral-500')};
+    --border-brand: var(--brand-primary);
+    --border-success: #{map-get($color-palette, 'success-500')};
+    --border-warning: #{map-get($color-palette, 'warning-500')};
+    --border-danger: #{map-get($color-palette, 'danger-500')};
+    
+    // State colors (darker backgrounds)
+    --state-success-bg: #{map-get($color-palette, 'success-900')};
+    --state-success-border: #{map-get($color-palette, 'success-700')};
+    --state-success-text: #{map-get($color-palette, 'success-200')};
+    --state-warning-bg: #{map-get($color-palette, 'warning-900')};
+    --state-warning-border: #{map-get($color-palette, 'warning-700')};
+    --state-warning-text: #{map-get($color-palette, 'warning-200')};
+    --state-danger-bg: #{map-get($color-palette, 'danger-900')};
+    --state-danger-border: #{map-get($color-palette, 'danger-700')};
+    --state-danger-text: #{map-get($color-palette, 'danger-200')};
+    
+    // Focus colors (brighter for contrast)
+    --focus-default: #{map-get($color-palette, 'primary-400')};
+    --focus-warning: #{map-get($color-palette, 'warning-400')};
+    --focus-danger: #{map-get($color-palette, 'danger-400')};
+  }
+}
+
+// Theme transition properties
+[data-theme] {
+  --theme-transition: background-color var(--transition-normal), 
+                     color var(--transition-normal), 
+                     border-color var(--transition-normal);
+  transition: var(--theme-transition);
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  [data-theme="light"],
+  :root:not([data-theme="dark"]) {
+    --border-default: #{map-get($color-palette, 'neutral-900')};
+    --border-subtle: #{map-get($color-palette, 'neutral-800')};
+    --border-strong: #{map-get($color-palette, 'neutral-100')};
+  }
+  
+  [data-theme="dark"] {
+    --border-default: #{map-get($color-palette, 'neutral-100')};
+    --border-subtle: #{map-get($color-palette, 'neutral-200')};
+    --border-strong: #{map-get($color-palette, 'neutral-900')};
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  [data-theme] {
+    --theme-transition: none;
+    transition: none;
+  }
+}

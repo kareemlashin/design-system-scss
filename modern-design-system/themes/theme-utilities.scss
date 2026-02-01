@@ -1,0 +1,334 @@
+// ============================================================================
+// THEMES - THEME UTILITIES
+// Theme switching mechanisms and utilities
+// ============================================================================
+
+@use '../core/mixins' as *;
+@use '../core/functions' as *;
+
+// Theme provider wrapper
+.theme-provider {
+  // Default to light theme
+  [data-theme="light"] & {
+    // Light theme styles applied via CSS custom properties
+  }
+  
+  // Dark theme
+  [data-theme="dark"] & {
+    // Dark theme styles applied via CSS custom properties
+  }
+  
+  // Auto theme (follows system preference)
+  [data-theme="auto"] & {
+    // Will be overridden by media query if system is dark
+  }
+}
+
+// Theme-aware components
+.theme-aware {
+  background-color: var(--surface-default);
+  color: var(--text-default);
+  border-color: var(--border-default);
+}
+
+// Theme toggle button styles
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: spacing(2);
+  border-radius: var(--border-radius-full);
+  color: var(--text-secondary);
+  transition: var(--transition-normal);
+  
+  &:hover {
+    background-color: var(--surface-subtle);
+    color: var(--text-default);
+  }
+  
+  &:focus {
+    @include focus-style;
+  }
+  
+  &.active {
+    color: var(--brand-primary);
+  }
+}
+
+// Theme-specific animations
+@keyframes theme-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.theme-transition {
+  animation: theme-fade-in var(--transition-normal) ease-out forwards;
+}
+
+// Utility classes for theme-specific styling
+.text-on-light {
+  [data-theme="dark"] & {
+    display: none;
+  }
+}
+
+.text-on-dark {
+  [data-theme="light"] & {
+    display: none;
+  }
+}
+
+// Theme-aware color utility classes
+@each $name, $value in (
+  'primary': var(--brand-primary),
+  'secondary': var(--brand-secondary),
+  'success': var(--text-success),
+  'warning': var(--text-warning),
+  'danger': var(--text-danger),
+  'default': var(--text-default),
+  'secondary-text': var(--text-secondary),
+  'tertiary-text': var(--text-tertiary),
+  'inverse-text': var(--text-inverse),
+  'link': var(--text-link)
+) {
+  .text-#{$name} {
+    color: #{$value} !important;
+  }
+  
+  .bg-#{$name} {
+    background-color: #{$value} !important;
+  }
+  
+  .border-#{$name} {
+    border-color: #{$value} !important;
+  }
+}
+
+// Theme-aware spacing utilities
+@each $name, $value in $spacing-scale {
+  .m-#{$name} { margin: #{$value} !important; }
+  .mt-#{$name} { margin-top: #{$value} !important; }
+  .mr-#{$name} { margin-right: #{$value} !important; }
+  .mb-#{$name} { margin-bottom: #{$value} !important; }
+  .ml-#{$name} { margin-left: #{$value} !important; }
+  .mx-#{$name} { margin-left: #{$value} !important; margin-right: #{$value} !important; }
+  .my-#{$name} { margin-top: #{$value} !important; margin-bottom: #{$value} !important; }
+  
+  .p-#{$name} { padding: #{$value} !important; }
+  .pt-#{$name} { padding-top: #{$value} !important; }
+  .pr-#{$name} { padding-right: #{$value} !important; }
+  .pb-#{$name} { padding-bottom: #{$value} !important; }
+  .pl-#{$name} { padding-left: #{$value} !important; }
+  .px-#{$name} { padding-left: #{$value} !important; padding-right: #{$value} !important; }
+  .py-#{$name} { padding-top: #{$value} !important; padding-bottom: #{$value} !important; }
+}
+
+// Theme-aware responsive utilities
+@each $breakpoint, $bp-value in $breakpoints {
+  @if $breakpoint != 'xs' {
+    @media (min-width: $bp-value) {
+      @each $name, $value in $spacing-scale {
+        .m-#{$breakpoint}\:#{$name} { margin: #{$value} !important; }
+        .mt-#{$breakpoint}\:#{$name} { margin-top: #{$value} !important; }
+        .mr-#{$breakpoint}\:#{$name} { margin-right: #{$value} !important; }
+        .mb-#{$breakpoint}\:#{$name} { margin-bottom: #{$value} !important; }
+        .ml-#{$breakpoint}\:#{$name} { margin-left: #{$value} !important; }
+        .mx-#{$breakpoint}\:#{$name} { margin-left: #{$value} !important; margin-right: #{$value} !important; }
+        .my-#{$breakpoint}\:#{$name} { margin-top: #{$value} !important; margin-bottom: #{$value} !important; }
+        
+        .p-#{$breakpoint}\:#{$name} { padding: #{$value} !important; }
+        .pt-#{$breakpoint}\:#{$name} { padding-top: #{$value} !important; }
+        .pr-#{$breakpoint}\:#{$name} { padding-right: #{$value} !important; }
+        .pb-#{$breakpoint}\:#{$name} { padding-bottom: #{$value} !important; }
+        .pl-#{$breakpoint}\:#{$name} { padding-left: #{$value} !important; }
+        .px-#{$breakpoint}\:#{$name} { padding-left: #{$value} !important; padding-right: #{$value} !important; }
+        .py-#{$breakpoint}\:#{$name} { padding-top: #{$value} !important; padding-bottom: #{$value} !important; }
+      }
+    }
+  }
+}
+
+// Theme-aware display utilities
+.display-utils {
+  .block { display: block !important; }
+  .inline-block { display: inline-block !important; }
+  .inline { display: inline !important; }
+  .flex { display: flex !important; }
+  .inline-flex { display: inline-flex !important; }
+  .grid { display: grid !important; }
+  .inline-grid { display: inline-grid !important; }
+  .hidden { display: none !important; }
+}
+
+// Responsive display utilities
+@each $breakpoint, $bp-value in $breakpoints {
+  @if $breakpoint != 'xs' {
+    @media (min-width: $bp-value) {
+      .d-#{$breakpoint}\:block { display: block !important; }
+      .d-#{$breakpoint}\:inline { display: inline !important; }
+      .d-#{$breakpoint}\:inline-block { display: inline-block !important; }
+      .d-#{$breakpoint}\:flex { display: flex !important; }
+      .d-#{$breakpoint}\:inline-flex { display: inline-flex !important; }
+      .d-#{$breakpoint}\:grid { display: grid !important; }
+      .d-#{$breakpoint}\:inline-grid { display: inline-grid !important; }
+      .d-#{$breakpoint}\:hidden { display: none !important; }
+    }
+  }
+}
+
+// Theme-aware elevation utilities
+.elevation-utils {
+  @each $level, $value in $shadows {
+    .shadow-#{$level} { box-shadow: #{$value} !important; }
+  }
+}
+
+// Theme-aware z-index utilities
+.z-index-utils {
+  @each $layer, $value in $z-index {
+    .z-#{$layer} { z-index: #{$value} !important; }
+  }
+}
+
+// Theme-aware opacity utilities
+.opacity-utils {
+  @each $level, $value in $opacity {
+    .opacity-#{$level} { opacity: #{$value} !important; }
+  }
+}
+
+// Theme-aware border radius utilities
+.border-radius-utils {
+  @each $size, $value in $border-radius {
+    .rounded-#{$size} { border-radius: #{$value} !important; }
+  }
+}
+
+// Theme-aware typography utilities
+.typography-utils {
+  @each $size, $value in $typography-scale {
+    .text-#{$size} { font-size: #{$value} !important; }
+  }
+  
+  @each $weight, $value in $font-weights {
+    .font-#{$weight} { font-weight: #{$value} !important; }
+  }
+}
+
+// Theme-aware width utilities
+.width-utils {
+  .w-px { width: 1px !important; }
+  .w-0 { width: 0 !important; }
+  .w-full { width: 100% !important; }
+  .w-screen { width: 100vw !important; }
+  .w-min { width: min-content !important; }
+  .w-max { width: max-content !important; }
+  
+  @for $i from 1 through 20 {
+    .w-#{$i * 5}\% { width: #{$i * 5}% !important; }
+  }
+}
+
+// Theme-aware height utilities
+.height-utils {
+  .h-px { height: 1px !important; }
+  .h-0 { height: 0 !important; }
+  .h-full { height: 100% !important; }
+  .h-screen { height: 100vh !important; }
+  .h-min { height: min-content !important; }
+  .h-max { height: max-content !important; }
+  
+  @for $i from 1 through 20 {
+    .h-#{$i * 5}\% { height: #{$i * 5}% !important; }
+  }
+}
+
+// Theme-aware flex utilities
+.flex-utils {
+  .flex-initial { flex: 0 1 auto; }
+  .flex-1 { flex: 1 1 0%; }
+  .flex-auto { flex: 1 1 auto; }
+  .flex-none { flex: none; }
+  
+  .flex-shrink-0 { flex-shrink: 0; }
+  .flex-shrink { flex-shrink: 1; }
+  .flex-grow-0 { flex-grow: 0; }
+  .flex-grow { flex-grow: 1; }
+}
+
+// Theme-aware grid utilities
+.grid-utils {
+  .grid-flow-row { grid-auto-flow: row; }
+  .grid-flow-col { grid-auto-flow: column; }
+  .grid-flow-dense { grid-auto-flow: dense; }
+  .grid-flow-row-dense { grid-auto-flow: row dense; }
+  .grid-flow-col-dense { grid-auto-flow: column dense; }
+  
+  .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .grid-cols-9 { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .grid-cols-11 { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+  .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .grid-cols-none { grid-template-columns: none; }
+}
+
+// Theme-aware gap utilities
+.gap-utils {
+  @each $size, $value in $spacing-scale {
+    .gap-#{$size} { gap: #{$value} !important; }
+    .gap-x-#{$size} { column-gap: #{$value} !important; }
+    .gap-y-#{$size} { row-gap: #{$value} !important; }
+  }
+}
+
+// Theme-aware position utilities
+.position-utils {
+  .static { position: static !important; }
+  .fixed { position: fixed !important; }
+  .absolute { position: absolute !important; }
+  .relative { position: relative !important; }
+  .sticky { position: sticky !important; }
+}
+
+// Theme-aware visibility utilities
+.visibility-utils {
+  .visible { visibility: visible !important; }
+  .invisible { visibility: hidden !important; }
+}
+
+// Theme-aware overflow utilities
+.overflow-utils {
+  .overflow-auto { overflow: auto !important; }
+  .overflow-hidden { overflow: hidden !important; }
+  .overflow-visible { overflow: visible !important; }
+  .overflow-scroll { overflow: scroll !important; }
+  .overflow-x-auto { overflow-x: auto !important; }
+  .overflow-y-auto { overflow-y: auto !important; }
+  .overflow-x-hidden { overflow-x: hidden !important; }
+  .overflow-y-hidden { overflow-y: hidden !important; }
+  .overflow-x-visible { overflow-x: visible !important; }
+  .overflow-y-visible { overflow-y: visible !important; }
+  .overflow-x-scroll { overflow-x: scroll !important; }
+  .overflow-y-scroll { overflow-y: scroll !important; }
+}
+
+// Print utilities
+@media print {
+  .print\:block { display: block !important; }
+  .print\:hidden { display: none !important; }
+  .print\:flex { display: flex !important; }
+  .print\:grid { display: grid !important; }
+}

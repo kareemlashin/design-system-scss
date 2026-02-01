@@ -1,0 +1,222 @@
+// ============================================================================
+// FRAMEWORKS - VUE INTEGRATION
+// Vue-specific styles and utilities
+// ============================================================================
+
+@use '../core/mixins' as *;
+@use '../core/functions' as *;
+
+// Vue component root styles
+.vue-component-root {
+  // Ensure proper theme inheritance
+  isolation: isolate;
+}
+
+// Vue-specific component styles
+.vue-button {
+  @extend .btn;
+  
+  // Additional Vue-specific styles
+  &[disabled],
+  &.disabled {
+    pointer-events: none;
+    opacity: var(--opacity-50);
+  }
+}
+
+.vue-card {
+  @extend .card;
+  
+  // Additional Vue-specific styles
+  display: block;
+}
+
+.vue-input {
+  @extend .form-control;
+  
+  // Additional Vue-specific styles
+  &[disabled] {
+    cursor: not-allowed;
+  }
+}
+
+// Vue scoped styles compatible classes
+.vue-scoped-wrapper {
+  // Wrapper for scoped styles
+  font-family: var(--font-family-sans);
+  color: var(--text-default);
+  background-color: var(--surface-default);
+}
+
+// Vue transition styles
+.vue-fade-enter-active,
+.vue-fade-leave-active {
+  transition: opacity var(--transition-normal);
+}
+
+.vue-fade-enter-from,
+.vue-fade-leave-to {
+  opacity: 0;
+}
+
+.vue-slide-up-enter-active,
+.vue-slide-up-leave-active {
+  transition: all var(--transition-normal) ease;
+  transform: translateY(0);
+}
+
+.vue-slide-up-enter-from,
+.vue-slide-up-leave-to {
+  transform: translateY(20px);
+  opacity: 0;
+}
+
+// Vue Portal compatible overlay styles
+.vue-teleport-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-index-overlay);
+  background-color: var(--modal-backdrop-bg);
+}
+
+.vue-teleport-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-index-modal);
+  background-color: var(--modal-bg);
+  border-radius: var(--modal-border-radius);
+  box-shadow: var(--modal-shadow);
+  border: var(--border-width, 1px) solid var(--modal-border-color);
+}
+
+// Vue-specific utility classes
+.vue-visually-hidden {
+  @include visually-hidden;
+}
+
+// Vue-specific responsive utilities
+@each $breakpoint, $value in $breakpoints {
+  @if $breakpoint != 'xs' {
+    @media (min-width: $value) {
+      .vue-\#{$breakpoint}\:hidden {
+        display: none !important;
+      }
+      
+      .vue-\#{$breakpoint}\:block {
+        display: block !important;
+      }
+      
+      .vue-\#{$breakpoint}\:flex {
+        display: flex !important;
+      }
+      
+      .vue-\#{$breakpoint}\:grid {
+        display: grid !important;
+      }
+    }
+  }
+}
+
+// Vue component state styles
+.vue-loading {
+  position: relative;
+  pointer-events: none;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--brand-primary-subtle);
+    border-top-color: var(--brand-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+
+.vue-error {
+  border-color: var(--text-danger) !important;
+  box-shadow: 0 0 0 0.2rem var(--state-danger-bg) !important;
+}
+
+.vue-success {
+  border-color: var(--text-success) !important;
+  box-shadow: 0 0 0 0.2rem var(--state-success-bg) !important;
+}
+
+// Vue-specific focus management
+.vue-focus-trap {
+  outline: 2px solid var(--focus-default);
+  outline-offset: 2px;
+}
+
+// Vue Composition API compatible styles
+.vue-composable-element {
+  // Styles that work well with composition functions
+  transition: var(--transition-normal);
+}
+
+// Vue 3 Teleport styles
+.vue3-teleport-target {
+  // Target element for teleport
+  position: relative;
+  z-index: var(--z-index-overlay);
+}
+
+// Vue-specific animation utilities
+.vue-bounce-enter-active {
+  animation: bounce-in var(--transition-normal);
+}
+
+.vue-bounce-leave-active {
+  animation: bounce-in var(--transition-normal) reverse;
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+// Vue directive compatible classes
+.vue-directive-show {
+  display: block !important;
+}
+
+.vue-directive-hide {
+  display: none !important;
+}
+
+.vue-directive-highlight {
+  background-color: var(--brand-primary-subtle);
+}
+
+// CSS variables for Vue component props
+.vue-component-vars {
+  // CSS custom properties that can be customized via props
+  --vue-color-primary: var(--brand-primary);
+  --vue-color-secondary: var(--brand-secondary);
+  --vue-color-success: var(--text-success);
+  --vue-color-warning: var(--text-warning);
+  --vue-color-danger: var(--text-danger);
+  --vue-color-text: var(--text-default);
+  --vue-color-background: var(--surface-default);
+  --vue-color-border: var(--border-default);
+  --vue-spacing-unit: var(--spacing-unit);
+  --vue-radius: var(--border-radius-md);
+  --vue-transition: var(--transition-normal);
+}

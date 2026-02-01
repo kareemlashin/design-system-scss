@@ -1,0 +1,132 @@
+// ============================================================================
+// THEMES - THEME MODES
+// ============================================================================
+
+// Theme switching mechanism
+.theme-provider {
+  // Default to light theme
+  [data-theme="light"] & {
+    // Light theme styles applied via CSS custom properties
+  }
+  
+  // Dark theme
+  [data-theme="dark"] & {
+    // Dark theme styles applied via CSS custom properties
+  }
+  
+  // Auto theme (follows system preference)
+  [data-theme="auto"] & {
+    // Will be overridden by media query if system is dark
+  }
+}
+
+// Theme transition effects
+[data-theme] {
+  // Smooth transitions for theme changes
+  transition: background-color var(--transition-normal), 
+              color var(--transition-normal), 
+              border-color var(--transition-normal);
+}
+
+// Theme-aware components
+.theme-aware {
+  background-color: var(--surface-default);
+  color: var(--text-default);
+  border-color: var(--border-default);
+}
+
+// Theme toggle button styles
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: spacing(2);
+  border-radius: var(--border-radius-full);
+  color: var(--text-secondary);
+  transition: var(--transition-normal);
+  
+  &:hover {
+    background-color: var(--bg-subtle);
+    color: var(--text-default);
+  }
+  
+  &:focus {
+    outline: 2px solid var(--focus-default);
+    outline-offset: 2px;
+  }
+  
+  &.active {
+    color: var(--brand-primary);
+  }
+}
+
+// Theme-specific animations
+@keyframes theme-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.theme-transition {
+  animation: theme-fade-in var(--transition-normal) ease-out forwards;
+}
+
+// Utility classes for theme-specific styling
+.text-on-light {
+  [data-theme="dark"] & {
+    display: none;
+  }
+}
+
+.text-on-dark {
+  [data-theme="light"] & {
+    display: none;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  :root {
+    --border-default: #{map-get($base-colors, 'neutral-900')};
+    --border-subtle: #{map-get($base-colors, 'neutral-800')};
+    --border-strong: #{map-get($base-colors, 'neutral-100')};
+  }
+  
+  [data-theme="dark"] {
+    --border-default: #{map-get($base-colors, 'neutral-100')};
+    --border-subtle: #{map-get($base-colors, 'neutral-200')};
+    --border-strong: #{map-get($base-colors, 'neutral-900')};
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  [data-theme] {
+    transition: none;
+  }
+  
+  .theme-transition {
+    animation: none;
+  }
+}
+
+// JavaScript-free theme initialization
+:root {
+  // Set initial theme based on system preference
+  @media (prefers-color-scheme: dark) {
+    &[data-theme="auto"] {
+      // Dark theme values will be applied via the dark theme file
+    }
+  }
+  
+  @media (prefers-color-scheme: light) {
+    &[data-theme="auto"] {
+      // Light theme values will be applied via the light theme file
+    }
+  }
+}

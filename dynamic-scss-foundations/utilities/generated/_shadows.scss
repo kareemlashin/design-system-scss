@@ -1,0 +1,6 @@
+// dynamic-scss-foundations/utilities/generated/_shadows.scss
+@use '../../tools' as t;
+@use '../../tokens/primitives' as p;
+
+// Box Shadows (from primitive tokens)
+@include t.generate-utilities(p.$shadow, 'box-shadow', 'shadow', true);

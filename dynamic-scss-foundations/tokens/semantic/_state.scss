@@ -1,0 +1,12 @@
+// dynamic-scss-foundations/tokens/semantic/_state.scss
+@use '../primitives' as p;
+@use '../../tools/functions' as f;
+
+$semantic-state-tokens: (
+  'focus': (
+    'shadow': '0 0 0 3px #{rgba(f.get(p.$color-palette, 'brand', 'primary'), 0.4)}',
+    'outline-width': '2px',
+    'outline-style': 'solid',
+    'outline-color': f.get(p.$color-palette, 'brand', 'accent')
+  )
+);

@@ -1,0 +1,22 @@
+// dynamic-scss-foundations/tools/generators/_utilities.scss
+@use 'sass:map';
+@use 'sass:meta';
+@use '../../tokens/primitives' as p;
+@use 'utility-ruleset';
+
+@mixin generate-utilities($map, $property, $prefix: '', $is-responsive: false) {
+  // 1. Generate base utilities for all screen sizes
+  @include utility-ruleset.ruleset($map, $property, $prefix);
+
+  // 2. Generate responsive variants if the flag is true
+  @if $is-responsive {
+    @each $bp-key, $bp-value in p.$breakpoints {
+      // Only generate for breakpoints greater than 0
+      @if $bp-value > 0 {
+        @media (min-width: $bp-value) {
+          @include utility-ruleset.ruleset($map, $property, $prefix, $bp-key);
+        }
+      }
+    }
+  }
+}

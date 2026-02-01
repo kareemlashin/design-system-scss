@@ -1,0 +1,15 @@
+// dynamic-scss-foundations/tools/mixins/_css-variables.scss
+@use 'sass:map';
+@use 'sass:meta';
+
+@mixin generate-css-variables($map, $prefix: '') {
+  @each $key, $value in $map {
+    $new-prefix: if($prefix == '', $key, '#{$prefix}-#{$key}');
+    
+    @if meta.type-of($value) == 'map' {
+      @include generate-css-variables($value, $new-prefix);
+    } @else {
+      --#{$new-prefix}: #{$value};
+    }
+  }
+}

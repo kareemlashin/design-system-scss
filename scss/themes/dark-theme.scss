@@ -1,0 +1,119 @@
+// ============================================================================
+// THEMES - DARK THEME
+// ============================================================================
+
+// Define CSS custom properties for the dark theme
+[data-theme="dark"] {
+  // Brand colors (adjusted for dark theme)
+  --brand-primary: #{map-get($base-colors, 'primary-400')};
+  --brand-primary-hover: #{map-get($base-colors, 'primary-300')};
+  --brand-primary-active: #{map-get($base-colors, 'primary-200')};
+  --brand-primary-subtle: #{map-get($base-colors, 'primary-900')};
+  --brand-primary-muted: #{map-get($base-colors, 'primary-800')};
+  
+  // Surface colors (darker variants)
+  --surface-default: #{map-get($base-colors, 'neutral-900')};
+  --surface-subtle: #{map-get($base-colors, 'neutral-800')};
+  --surface-muted: #{map-get($base-colors, 'neutral-700')};
+  --surface-strong: #{map-get($base-colors, 'neutral-100')};
+  
+  // Text colors (lighter variants)
+  --text-default: #{map-get($base-colors, 'neutral-100')};
+  --text-secondary: #{map-get($base-colors, 'neutral-300')};
+  --text-tertiary: #{map-get($base-colors, 'neutral-400')};
+  --text-inverse: #{map-get($base-colors, 'neutral-900')};
+  --text-link: #{map-get($base-colors, 'primary-300')};
+  --text-success: #{map-get($base-colors, 'success-300')};
+  --text-warning: #{map-get($base-colors, 'warning-300')};
+  --text-danger: #{map-get($base-colors, 'danger-300')};
+  
+  // Border colors (darker variants)
+  --border-default: #{map-get($base-colors, 'neutral-700')};
+  --border-subtle: #{map-get($base-colors, 'neutral-800')};
+  --border-strong: #{map-get($base-colors, 'neutral-500')};
+  --border-brand: var(--brand-primary);
+  --border-success: #{map-get($base-colors, 'success-500')};
+  --border-warning: #{map-get($base-colors, 'warning-500')};
+  --border-danger: #{map-get($base-colors, 'danger-500')};
+  
+  // State colors (darker backgrounds)
+  --state-success-bg: #{map-get($base-colors, 'success-900')};
+  --state-success-border: #{map-get($base-colors, 'success-700')};
+  --state-success-text: #{map-get($base-colors, 'success-200')};
+  --state-warning-bg: #{map-get($base-colors, 'warning-900')};
+  --state-warning-border: #{map-get($base-colors, 'warning-700')};
+  --state-warning-text: #{map-get($base-colors, 'warning-200')};
+  --state-danger-bg: #{map-get($base-colors, 'danger-900')};
+  --state-danger-border: #{map-get($base-colors, 'danger-700')};
+  --state-danger-text: #{map-get($base-colors, 'danger-200')};
+  
+  // Focus colors (brighter for contrast)
+  --focus-default: #{map-get($base-colors, 'primary-400')};
+  --focus-warning: #{map-get($base-colors, 'warning-400')};
+  --focus-danger: #{map-get($base-colors, 'danger-400')};
+  
+  // Background colors (darker variants)
+  --bg-default: #{map-get($base-colors, 'neutral-900')};
+  --bg-subtle: #{map-get($base-colors, 'neutral-800')};
+  --bg-muted: #{map-get($base-colors, 'neutral-700')};
+  --bg-strong: #{map-get($base-colors, 'neutral-100')};
+}
+
+// Automatic dark theme based on system preference
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] {
+    // Brand colors (adjusted for dark theme)
+    --brand-primary: #{map-get($base-colors, 'primary-400')};
+    --brand-primary-hover: #{map-get($base-colors, 'primary-300')};
+    --brand-primary-active: #{map-get($base-colors, 'primary-200')};
+    --brand-primary-subtle: #{map-get($base-colors, 'primary-900')};
+    --brand-primary-muted: #{map-get($base-colors, 'primary-800')};
+    
+    // Surface colors (darker variants)
+    --surface-default: #{map-get($base-colors, 'neutral-900')};
+    --surface-subtle: #{map-get($base-colors, 'neutral-800')};
+    --surface-muted: #{map-get($base-colors, 'neutral-700')};
+    --surface-strong: #{map-get($base-colors, 'neutral-100')};
+    
+    // Text colors (lighter variants)
+    --text-default: #{map-get($base-colors, 'neutral-100')};
+    --text-secondary: #{map-get($base-colors, 'neutral-300')};
+    --text-tertiary: #{map-get($base-colors, 'neutral-400')};
+    --text-inverse: #{map-get($base-colors, 'neutral-900')};
+    --text-link: #{map-get($base-colors, 'primary-300')};
+    --text-success: #{map-get($base-colors, 'success-300')};
+    --text-warning: #{map-get($base-colors, 'warning-300')};
+    --text-danger: #{map-get($base-colors, 'danger-300')};
+    
+    // Border colors (darker variants)
+    --border-default: #{map-get($base-colors, 'neutral-700')};
+    --border-subtle: #{map-get($base-colors, 'neutral-800')};
+    --border-strong: #{map-get($base-colors, 'neutral-500')};
+    --border-brand: var(--brand-primary);
+    --border-success: #{map-get($base-colors, 'success-500')};
+    --border-warning: #{map-get($base-colors, 'warning-500')};
+    --border-danger: #{map-get($base-colors, 'danger-500')};
+    
+    // State colors (darker backgrounds)
+    --state-success-bg: #{map-get($base-colors, 'success-900')};
+    --state-success-border: #{map-get($base-colors, 'success-700')};
+    --state-success-text: #{map-get($base-colors, 'success-200')};
+    --state-warning-bg: #{map-get($base-colors, 'warning-900')};
+    --state-warning-border: #{map-get($base-colors, 'warning-700')};
+    --state-warning-text: #{map-get($base-colors, 'warning-200')};
+    --state-danger-bg: #{map-get($base-colors, 'danger-900')};
+    --state-danger-border: #{map-get($base-colors, 'danger-700')};
+    --state-danger-text: #{map-get($base-colors, 'danger-200')};
+    
+    // Focus colors (brighter for contrast)
+    --focus-default: #{map-get($base-colors, 'primary-400')};
+    --focus-warning: #{map-get($base-colors, 'warning-400')};
+    --focus-danger: #{map-get($base-colors, 'danger-400')};
+    
+    // Background colors (darker variants)
+    --bg-default: #{map-get($base-colors, 'neutral-900')};
+    --bg-subtle: #{map-get($base-colors, 'neutral-800')};
+    --bg-muted: #{map-get($base-colors, 'neutral-700')};
+    --bg-strong: #{map-get($base-colors, 'neutral-100')};
+  }
+}

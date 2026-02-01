@@ -1,0 +1,21 @@
+// dynamic-scss-foundations/main.scss
+@use 'tools' as t;
+@use 'tokens/themes' as th;
+
+// 1. Generate Light Theme (default)
+:root {
+  @include t.generate-css-variables(th.$light-theme);
+}
+
+// 2. Generate Dark Theme
+.theme-dark {
+  @include t.generate-css-variables(th.$dark-theme);
+}
+
+// 3. Generate Brand Theme
+.theme-brand {
+  @include t.generate-css-variables(th.$brand-theme);
+}
+
+// 4. Import Generated Utilities
+@use 'utilities';

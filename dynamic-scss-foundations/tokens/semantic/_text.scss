@@ -1,0 +1,24 @@
+// dynamic-scss-foundations/tokens/semantic/_text.scss
+@use '../primitives' as p;
+@use '../../tools/functions' as f;
+
+$semantic-text-tokens: (
+  'color': (
+    'default': f.get(p.$color-palette, 'gray', '900'),
+    'muted': f.get(p.$color-palette, 'gray', '600'),
+    'on-interactive': f.get(p.$color-palette, 'gray', '100'),
+    'link': f.get(p.$color-palette, 'brand', 'primary'),
+    'error': f.get(p.$color-palette, 'feedback', 'error'),
+  ),
+  'font-size': (
+    'body': f.get(p.$font-scale, 'base'),
+    'heading-1': f.get(p.$font-scale, '4xl'),
+    'heading-2': f.get(p.$font-scale, '3xl'),
+    'caption': f.get(p.$font-scale, 'sm')
+  ),
+  'font-weight': (
+    'body': f.get(p.$font-weights, 'normal'),
+    'heading': f.get(p.$font-weights, 'bold'),
+    'strong': f.get(p.$font-weights, 'semibold')
+  )
+);
